@@ -1,0 +1,1233 @@
+{
+  "menu": {
+    "titre": "Menu — Aube d'Empire",
+    "intention": "Accueillant, majestueux et lumineux : thème noble en Ré majeur, nappes chaudes et harpe solennelle.",
+    "tempo": 76,
+    "gamme": "D majeur",
+    "tempsParMesure": 4,
+    "gainTheme": 0.9,
+    "mesures": [
+      {
+        "section": "A",
+        "accord": "D",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "D4", "duree": 1.5, "vel": 0.62 },
+          { "pitch": "F#4", "duree": 0.5, "vel": 0.56 },
+          { "pitch": "A4", "duree": 2, "vel": 0.7 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.2, "vel": 0.22, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.6 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.58 },
+          { "pitch": "E4", "duree": 2, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "F#4", "duree": 1.5, "vel": 0.64 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.68 },
+          { "pitch": "A4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.56 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.0, "vel": 0.18, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "F#m",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.56 },
+          { "pitch": "F#4", "duree": 2, "vel": 0.6 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "G4", "duree": 1.5, "vel": 0.65 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "B4", "duree": 2, "vel": 0.72 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "D",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 1.5, "vel": 0.66 },
+          { "pitch": "F#4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "D4", "duree": 2, "vel": 0.62 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Em",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.58 },
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 },
+          { "pitch": "E4", "duree": 1, "vel": 0.56 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "E4", "duree": 1.5, "vel": 0.6 },
+          { "pitch": "C#4", "duree": 0.5, "vel": 0.52 },
+          { "pitch": "E4", "duree": 1, "vel": 0.58 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 2, "duree": 1.2, "vel": 0.2, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "G",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "B4", "duree": 1, "vel": 0.72 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "D5", "duree": 1.5, "vel": 0.76 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.62 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.2, "vel": 0.24, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "A",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "C#5", "duree": 1.5, "vel": 0.72 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "A4", "duree": 2, "vel": 0.68 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Bm",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "D5", "duree": 1, "vel": 0.74 },
+          { "pitch": "C#5", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.2, "vel": 0.22, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "A",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.58 },
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "C#5", "duree": 1.5, "vel": 0.7 },
+          { "pitch": "R", "duree": 0.5, "vel": 0 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "B4", "duree": 1, "vel": 0.72 },
+          { "pitch": "D5", "duree": 2, "vel": 0.78 },
+          { "pitch": "C#5", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.4, "vel": 0.26, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "D",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.72 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1, "vel": 0.66 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Em",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "G4", "duree": 1.5, "vel": 0.68 },
+          { "pitch": "F#4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "E4", "duree": 1, "vel": 0.62 },
+          { "pitch": "G4", "duree": 1, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 2.5, "vel": 0.7 },
+          { "pitch": "E4", "duree": 0.5, "vel": 0.54 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.0, "vel": 0.2, "coup": "timbale" },
+          { "temps": 2, "duree": 1.0, "vel": 0.24, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "D",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "D4", "duree": 1, "vel": 0.66 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.68 },
+          { "pitch": "A4", "duree": 1.5, "vel": 0.76 },
+          { "pitch": "D5", "duree": 0.5, "vel": 0.74 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.4, "vel": 0.28, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "C#5", "duree": 1.5, "vel": 0.72 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "A4", "duree": 2, "vel": 0.68 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "B4", "duree": 1, "vel": 0.7 },
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "F#4", "duree": 1.5, "vel": 0.64 },
+          { "pitch": "D4", "duree": 0.5, "vel": 0.58 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.2, "vel": 0.22, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.66 },
+          { "pitch": "B4", "duree": 1.5, "vel": 0.72 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "G4", "duree": 1, "vel": 0.6 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "D",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "F#4", "duree": 1.5, "vel": 0.68 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "D5", "duree": 1, "vel": 0.72 },
+          { "pitch": "A4", "duree": 1, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.64 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 },
+          { "pitch": "E4", "duree": 2, "vel": 0.58 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.6 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.62 },
+          { "pitch": "E4", "duree": 1, "vel": 0.58 },
+          { "pitch": "C#4", "duree": 1, "vel": 0.54 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.2, "vel": 0.18, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "D",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "D4", "duree": 3, "vel": 0.62 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.8, "vel": 0.24, "coup": "timbale" }
+        ]
+      }
+    ]
+  },
+  "ancienne": {
+    "titre": "Ère ancienne — Sables de l'Origine",
+    "intention": "Modal (Ré dorien), lyre pincée, bourdon en quinte ouverte et tambour sur cadre doux.",
+    "tempo": 88,
+    "gamme": "D dorien",
+    "tempsParMesure": 4,
+    "gainTheme": 0.92,
+    "mesures": [
+      {
+        "section": "Intro",
+        "accord": "D5",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "D4", "duree": 1, "vel": 0.64 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.54 },
+          { "pitch": "F4", "duree": 1, "vel": 0.6 },
+          { "pitch": "E4", "duree": 1, "vel": 0.54 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.22, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Intro",
+        "accord": "C",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "C4", "duree": 1, "vel": 0.6 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "F4", "duree": 0.5, "vel": 0.54 },
+          { "pitch": "E4", "duree": 1, "vel": 0.56 },
+          { "pitch": "D4", "duree": 1, "vel": 0.52 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.4, "vel": 0.2, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.22, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Intro",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "D4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "F4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "A4", "duree": 1, "vel": 0.68 },
+          { "pitch": "B4", "duree": 1, "vel": 0.66 },
+          { "pitch": "A4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.36, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.24, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.3, "vel": 0.18, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Intro",
+        "accord": "C",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "E4", "duree": 1, "vel": 0.56 },
+          { "pitch": "C4", "duree": 1, "vel": 0.54 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.3, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.2, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "D4", "duree": 1, "vel": 0.68 },
+          { "pitch": "F4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1.5, "vel": 0.72 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.38, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.26, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.3, "vel": 0.2, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "C",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.25,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.62 },
+          { "pitch": "G4", "duree": 1, "vel": 0.66 },
+          { "pitch": "C5", "duree": 1, "vel": 0.72 },
+          { "pitch": "A4", "duree": 1, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.36, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.24, "coup": "aigu" },
+          { "temps": 3, "duree": 0.35, "vel": 0.2, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "G",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "B4", "duree": 1.5, "vel": 0.74 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "G4", "duree": 1, "vel": 0.66 },
+          { "pitch": "E4", "duree": 1, "vel": 0.58 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.38, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.26, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "F4", "duree": 1, "vel": 0.64 },
+          { "pitch": "E4", "duree": 0.5, "vel": 0.56 },
+          { "pitch": "D4", "duree": 1.5, "vel": 0.66 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.36, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.22, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "F",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "A4", "duree": 1, "vel": 0.7 },
+          { "pitch": "C5", "duree": 1, "vel": 0.74 },
+          { "pitch": "D5", "duree": 1, "vel": 0.76 },
+          { "pitch": "C5", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.38, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.26, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.3, "vel": 0.2, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "C",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.25,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.66 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "E4", "duree": 1, "vel": 0.6 },
+          { "pitch": "G4", "duree": 1, "vel": 0.62 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.24, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.25,
+        "motif": [
+          { "pitch": "B4", "duree": 1, "vel": 0.7 },
+          { "pitch": "G4", "duree": 1, "vel": 0.64 },
+          { "pitch": "F4", "duree": 1, "vel": 0.62 },
+          { "pitch": "E4", "duree": 1, "vel": 0.58 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.36, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.24, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "D4", "duree": 2, "vel": 0.68 },
+          { "pitch": "A4", "duree": 1, "vel": 0.62 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.6, "vel": 0.36, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "F",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "A4", "duree": 1.5, "vel": 0.64 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "F4", "duree": 2, "vel": 0.62 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.26, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "B4", "duree": 2, "vel": 0.7 },
+          { "pitch": "A4", "duree": 1, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.26, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.18, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Am",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "C5", "duree": 1.5, "vel": 0.7 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "E4", "duree": 1, "vel": 0.56 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "C",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.25,
+        "motif": [
+          { "pitch": "G4", "duree": 2.5, "vel": 0.64 },
+          { "pitch": "R", "duree": 1.5, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.18, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "B4", "duree": 1, "vel": 0.7 },
+          { "pitch": "D5", "duree": 1.5, "vel": 0.74 },
+          { "pitch": "C5", "duree": 0.5, "vel": 0.66 },
+          { "pitch": "B4", "duree": 1, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.22, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "F",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "A4", "duree": 1.5, "vel": 0.68 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "F4", "duree": 2, "vel": 0.62 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.3, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.2, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Em",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "E4", "duree": 1, "vel": 0.58 },
+          { "pitch": "B4", "duree": 1.5, "vel": 0.66 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.58 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.22, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Am",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.25,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.66 },
+          { "pitch": "G4", "duree": 1, "vel": 0.58 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.2, "coup": "aigu" },
+          { "temps": 3, "duree": 0.35, "vel": 0.24, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "D4", "duree": 0.5, "vel": 0.68 },
+          { "pitch": "F4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1, "vel": 0.72 },
+          { "pitch": "D5", "duree": 1, "vel": 0.76 },
+          { "pitch": "C5", "duree": 0.5, "vel": 0.66 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.62 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.38, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.28, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.3, "vel": 0.22, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "C",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.25,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.66 },
+          { "pitch": "C5", "duree": 1, "vel": 0.72 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "G4", "duree": 1, "vel": 0.62 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.36, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.26, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "G",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "B4", "duree": 1.5, "vel": 0.74 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "B4", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.38, "coup": "grave" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.26, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "F",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.26,
+        "motif": [
+          { "pitch": "C5", "duree": 1, "vel": 0.72 },
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.24, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.25,
+        "motif": [
+          { "pitch": "D4", "duree": 1, "vel": 0.66 },
+          { "pitch": "F4", "duree": 1, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1.5, "vel": 0.68 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.58 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.22, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "C",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.6 },
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F4", "duree": 1, "vel": 0.58 },
+          { "pitch": "E4", "duree": 1, "vel": 0.54 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.3, "coup": "grave" },
+          { "temps": 2, "duree": 0.35, "vel": 0.18, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.6 },
+          { "pitch": "F4", "duree": 1, "vel": 0.58 },
+          { "pitch": "E4", "duree": 2, "vel": 0.54 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.26, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "bourdon",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "D4", "duree": 2.5, "vel": 0.62 },
+          { "pitch": "R", "duree": 1.5, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.7, "vel": 0.28, "coup": "grave" }
+        ]
+      }
+    ]
+  },
+  "medievale": {
+    "titre": "Ère médiévale — Chroniques de Pierre",
+    "intention": "Diatonique (La mineur naturel), mesure ternaire 3/4, nappes chorales et luth de cour.",
+    "tempo": 82,
+    "gamme": "A mineur",
+    "tempsParMesure": 3,
+    "gainTheme": 0.88,
+    "mesures": [
+      {
+        "section": "A",
+        "accord": "Am",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 1.5, "vel": 0.64 },
+          { "pitch": "C5", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "B4", "duree": 1, "vel": 0.6 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "G",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "G4", "duree": 2, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1, "vel": 0.58 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "F",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 1, "vel": 0.64 },
+          { "pitch": "G4", "duree": 1, "vel": 0.6 },
+          { "pitch": "F4", "duree": 1, "vel": 0.58 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "E4", "duree": 2, "vel": 0.6 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "F4", "duree": 1.5, "vel": 0.64 },
+          { "pitch": "E4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "D4", "duree": 1, "vel": 0.6 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Am",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.6 },
+          { "pitch": "A4", "duree": 2, "vel": 0.66 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "G",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "B4", "duree": 1, "vel": 0.66 },
+          { "pitch": "A4", "duree": 1, "vel": 0.62 },
+          { "pitch": "G4", "duree": 1, "vel": 0.58 }
+        ]
+      },
+      {
+        "section": "A",
+        "accord": "Am",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.64 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Am",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "A4", "duree": 1, "vel": 0.64 },
+          { "pitch": "B4", "duree": 1, "vel": 0.66 },
+          { "pitch": "C5", "duree": 1, "vel": 0.7 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "C",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "E5", "duree": 1.5, "vel": 0.74 },
+          { "pitch": "D5", "duree": 0.5, "vel": 0.66 },
+          { "pitch": "C5", "duree": 1, "vel": 0.68 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.68 },
+          { "pitch": "G4", "duree": 1, "vel": 0.6 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Dm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "A4", "duree": 1.5, "vel": 0.66 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "F4", "duree": 1, "vel": 0.62 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "F",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "C5", "duree": 2, "vel": 0.72 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "C",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.64 },
+          { "pitch": "C5", "duree": 1, "vel": 0.68 },
+          { "pitch": "B4", "duree": 1, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 1, "vel": 0.64 },
+          { "pitch": "G4", "duree": 1, "vel": 0.6 },
+          { "pitch": "D4", "duree": 1, "vel": 0.56 }
+        ]
+      },
+      {
+        "section": "A'",
+        "accord": "Em",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "E4", "duree": 2, "vel": 0.62 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "C",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "C5", "duree": 1.5, "vel": 0.7 },
+          { "pitch": "D5", "duree": 0.5, "vel": 0.66 },
+          { "pitch": "E5", "duree": 1, "vel": 0.74 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.8, "vel": 0.18, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.7 },
+          { "pitch": "B4", "duree": 1, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "F",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "C5", "duree": 1, "vel": 0.7 },
+          { "pitch": "A4", "duree": 1, "vel": 0.64 },
+          { "pitch": "F4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.8, "vel": 0.18, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "C",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "G4", "duree": 2, "vel": 0.66 },
+          { "pitch": "C5", "duree": 1, "vel": 0.68 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "D5", "duree": 1, "vel": 0.72 },
+          { "pitch": "C5", "duree": 1, "vel": 0.66 },
+          { "pitch": "A4", "duree": 1, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.8, "vel": 0.18, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Am",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "C5", "duree": 1.5, "vel": 0.68 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "A4", "duree": 1, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "G",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "B4", "duree": 1, "vel": 0.66 },
+          { "pitch": "D5", "duree": 1, "vel": 0.68 }
+        ]
+      },
+      {
+        "section": "B",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.64 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "Am",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "A4", "duree": 1.5, "vel": 0.68 },
+          { "pitch": "C5", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "B4", "duree": 1, "vel": 0.66 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.9, "vel": 0.2, "coup": "timbale" }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "F",
+        "timbre": "flute",
+        "accompagnement": "nappe",
+        "velAccord": 0.32,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.68 },
+          { "pitch": "F4", "duree": 1, "vel": 0.6 }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "C",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "G4", "duree": 1, "vel": 0.64 },
+          { "pitch": "C5", "duree": 1, "vel": 0.68 },
+          { "pitch": "B4", "duree": 1, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "D5", "duree": 1.5, "vel": 0.7 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "G4", "duree": 1, "vel": 0.6 }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "Dm",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 1, "vel": 0.66 },
+          { "pitch": "F4", "duree": 1, "vel": 0.62 },
+          { "pitch": "D4", "duree": 1, "vel": 0.58 }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "E4", "duree": 1, "vel": 0.6 },
+          { "pitch": "G4", "duree": 1, "vel": 0.62 },
+          { "pitch": "B4", "duree": 1, "vel": 0.64 }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "G",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "G4", "duree": 1.5, "vel": 0.62 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "G4", "duree": 1, "vel": 0.56 }
+        ]
+      },
+      {
+        "section": "A''",
+        "accord": "Am",
+        "timbre": "pince",
+        "accompagnement": "nappe",
+        "velAccord": 0.28,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.62 },
+          { "pitch": "R", "duree": 1, "vel": 0 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 1.2, "vel": 0.18, "coup": "timbale" }
+        ]
+      }
+    ]
+  }
+}

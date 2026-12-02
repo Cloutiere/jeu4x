@@ -16,3 +16,14 @@ Annexe palette : voir `palette.txt` (hex figés).
 
 Régénérer après modification : `python tools/generate.py`.
 Dernière génération : 2026-09-22
+
+<!--
+  LABO-MUSIQUE (D1, D2, D7 — tranche 1 du chapitre audio, canon Erik 02/12) —
+  Mention préparée pour la soumission Steam (à finaliser lors de l'intégration tranche 2) :
+  - Partitions : `apps/web/src/lib/musique/partitions.json` — compositions originales
+    assistées par code (données musicales éditables : notes, accords, tempo, timbres).
+  - Synthèse : Web Audio API native (`apps/web/src/lib/musique/lecteur.ts`), zéro asset
+    audio binaire externe, zéro SoundFont tiers, aucun modèle audio génératif (type Suno).
+  - Licence : Licence projet (aucune ressource tierce).
+-->
+
