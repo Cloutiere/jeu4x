@@ -12,7 +12,7 @@
     ORDRE_THEMES,
     creerLecteurMusique,
   } from '../lib/musique/lecteur.js';
-  import { construireTimeline } from '../lib/musique/sequenceur.js';
+  import { construireTimeline, signatureDe } from '../lib/musique/sequenceur.js';
   import type { EtatLecteur, FacteurTempo, ThemeId, TimbreId } from '../lib/musique/types.js';
 
   const lecteur = creerLecteurMusique('menu');
@@ -46,6 +46,8 @@
 
   const themeCourant = $derived(CATALOGUE_PARTITIONS[etat.themeId]);
   const bpmEffectif = $derived(Math.round(themeCourant.tempo * etat.facteurTempo));
+  // En x/8, le tempo du moteur est celui de la croche : on le dit à l'affichage.
+  const uniteTempo = $derived(themeCourant.denominateur === 8 ? ', croche' : '');
   const tempsListe = $derived(
     Array.from({ length: themeCourant.tempsParMesure }, (_, i) => i),
   );
@@ -141,7 +143,7 @@
         <p class="carte-intention">{t.intention}</p>
         <div class="carte-meta">
           <span class="badge">{t.gamme}</span>
-          <span class="badge">{t.tempo} BPM · {t.tempsParMesure}/4</span>
+          <span class="badge">{t.tempo} BPM{t.denominateur === 8 ? ' (croche)' : ''} · {signatureDe(t)}</span>
           <span class="badge">{t.mesures.length} mes. · {formatTemps(dureeThemeNominaleSec(id))}</span>
         </div>
       </button>
@@ -189,7 +191,7 @@
       </label>
 
       <div class="controle-tempo" role="group" aria-label="Multiplicateur de tempo">
-        <span class="libelle">Tempo ({bpmEffectif} BPM)</span>
+        <span class="libelle">Tempo ({bpmEffectif} BPM{uniteTempo})</span>
         <div class="boutons-tempo">
           {#each FACTEURS_TEMPO as f}
             <button
@@ -213,7 +215,7 @@
           {#each tempsListe as tIdx}
             <span
               class="pastille-temps"
-              class:fort={tIdx === 0}
+              class:fort={tIdx === 0 || (themeCourant.tempsParMesure === 6 && tIdx === 3)}
               class:allumee={etat.enLecture && etat.position.tempsIndex === tIdx}
             >
               {tIdx + 1}
@@ -246,8 +248,8 @@
       <div>
         <h2>Partition — {themeCourant.titre}</h2>
         <p class="partition-meta">
-          Gamme <strong>{themeCourant.gamme}</strong> · {themeCourant.tempo} BPM (effectif {bpmEffectif} BPM) ·
-          Signature {themeCourant.tempsParMesure}/4 · {themeCourant.mesures.length} mesures
+          Gamme <strong>{themeCourant.gamme}</strong> · Tempo {themeCourant.tempo} BPM{uniteTempo} (effectif {bpmEffectif} BPM) ·
+          Signature {signatureDe(themeCourant)} · {themeCourant.mesures.length} mesures
         </p>
       </div>
       <button

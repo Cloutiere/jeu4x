@@ -177,6 +177,11 @@ export function pitchesHorsGamme(theme: PartitionTheme): string[] {
   return [...hors].sort();
 }
 
+/** Signature rythmique affichable (« 4/4 », « 3/4 », « 6/8 »). */
+export function signatureDe(theme: Pick<PartitionTheme, 'tempsParMesure' | 'denominateur'>): string {
+  return `${theme.tempsParMesure}/${theme.denominateur ?? 4}`;
+}
+
 const DEFAULT_VEL_ACCORD = 0.28;
 
 const FREQUENCES_PERCUSSION: Record<CoupPercussion['coup'], number> = {
@@ -444,6 +449,9 @@ export function validerPartition(themeId: string, theme: PartitionTheme): string
   }
   if (!Number.isInteger(theme.tempsParMesure) || theme.tempsParMesure < 2 || theme.tempsParMesure > 7) {
     erreurs.push(`${themeId}: tempsParMesure invalide (${theme.tempsParMesure})`);
+  }
+  if (theme.denominateur !== undefined && ![2, 4, 8].includes(theme.denominateur)) {
+    erreurs.push(`${themeId}: denominateur invalide (${theme.denominateur})`);
   }
   if (!Number.isFinite(theme.gainTheme) || theme.gainTheme <= 0 || theme.gainTheme > 1) {
     erreurs.push(`${themeId}: gainTheme hors (0, 1] (${theme.gainTheme})`);

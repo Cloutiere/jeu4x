@@ -27,6 +27,7 @@ import {
   notesAccord,
   pitchesHorsGamme,
   positionDe,
+  signatureDe,
   validerPartition,
   versFrequence,
 } from '../src/lib/musique/sequenceur.js';
@@ -156,18 +157,58 @@ describe('LABO-MUSIQUE — intégrité de partitions.json', () => {
   });
 
   it.each(['menu', 'ancienne', 'medievale'] as ThemeId[])(
-    'thème %s : structure valide, pitches 100 %% dans la gamme déclarée, tempo 70-100, durée 60-90 s',
+    'thème %s : structure valide, pitches 100 %% dans la gamme déclarée, tempo 70-100 à la noire, durée 60-90 s',
     (id) => {
       const theme = CATALOGUE_PARTITIONS[id];
       expect(validerPartition(id, theme)).toEqual([]);
       expect(pitchesHorsGamme(theme)).toEqual([]);
-      expect(theme.tempo).toBeGreaterThanOrEqual(70);
-      expect(theme.tempo).toBeLessThanOrEqual(100);
+      // En x/8 le tempo du moteur est celui de la croche : ramené à la noire (÷ 2)
+      // pour rester dans la fourchette 70-100 du handoff.
+      const tempoNoire = theme.denominateur === 8 ? theme.tempo / 2 : theme.tempo;
+      expect(tempoNoire).toBeGreaterThanOrEqual(70);
+      expect(tempoNoire).toBeLessThanOrEqual(100);
       const tl = construireTimeline(theme, 1);
       expect(tl.dureeTotaleSec).toBeGreaterThanOrEqual(60);
       expect(tl.dureeTotaleSec).toBeLessThanOrEqual(90);
     },
   );
+
+  it('ESTAMPIE : la médiévale est un 6/8 (36 mesures, 77 s) sur bourdon tonique + quinte, peau aux temps 0 et 3', () => {
+    const estampie = CATALOGUE_PARTITIONS.medievale;
+    expect(estampie.tempsParMesure).toBe(6);
+    expect(estampie.denominateur).toBe(8);
+    expect(signatureDe(estampie)).toBe('6/8');
+    expect(signatureDe(CATALOGUE_PARTITIONS.menu)).toBe('4/4');
+    expect(estampie.gamme).toBe('G mixolydien');
+    expect(estampie.mesures).toHaveLength(36);
+
+    const tl = construireTimeline(estampie, 1);
+    expect(tl.dureeMesureSec).toBeCloseTo((6 * 60) / 168, 9);
+    expect(tl.dureeTotaleSec).toBeCloseTo((36 * 6 * 60) / 168, 6);
+
+    // Assise = bourdon uniquement : 2 notes d'accord tenues par mesure (tonique + quinte),
+    // jamais d'arpège ni d'accord complet.
+    for (let i = 0; i < estampie.mesures.length; i++) {
+      const accords = tl.evenements.filter((e) => e.mesureIndex === i && e.voix === 'accord');
+      expect(accords).toHaveLength(2);
+      for (const accord of accords) {
+        expect(accord.timbre).toBe('nappe');
+        expect(accord.dureeSec).toBeCloseTo(tl.dureeMesureSec, 9);
+      }
+      // Deux frappes de peau par mesure : temps 0 et 3.
+      const peaux = tl.evenements.filter((e) => e.mesureIndex === i && e.voix === 'percussion' && e.coup === 'grave');
+      expect(peaux.map((p) => p.tempsDansMesure)).toEqual([0, 3]);
+      expect(estampie.mesures[i]!.accompagnement).toBe('bourdon');
+    }
+    // Forme ouvert/clos : luth (16 mes.) → flûte (16 mes.) → retour du luth (4 mes.).
+    const timbres = estampie.mesures.map((m) => m.timbre);
+    expect(timbres.slice(0, 16).every((t) => t === 'pince')).toBe(true);
+    expect(timbres.slice(16, 32).every((t) => t === 'flute')).toBe(true);
+    expect(timbres.slice(32).every((t) => t === 'pince')).toBe(true);
+    // Progressions annoncées : G – F – C – G (danse), Em – Dm – C – G (refrain).
+    expect(estampie.mesures.slice(0, 4).map((m) => m.accord)).toEqual(['G', 'F', 'C', 'G']);
+    expect(estampie.mesures.slice(16, 20).map((m) => m.accord)).toEqual(['Em', 'Dm', 'C', 'G']);
+  });
 });
 
 describe('LABO-MUSIQUE — lecteur hors AudioContext + montage & câblage UI', () => {
@@ -209,6 +250,9 @@ describe('LABO-MUSIQUE — lecteur hors AudioContext + montage & câblage UI', (
     expect(srcLabo).toContain('×0,75');
     expect(srcLabo).toContain('×1,25');
     expect(srcLabo).toContain('Cliquer pour activer le son');
+    // La signature s'affiche via signatureDe (6/8 pour l'estampie, plus de « /4 » en dur).
+    expect(srcLabo).toContain('signatureDe(');
+    expect(srcLabo).not.toContain('tempsParMesure}/4');
     expect(srcLabo).not.toMatch(/:global\(\s*(html|body)[,\s)]/);
 
     // Câblage App.svelte : route #/labo-musique avant le garde-fou de session.

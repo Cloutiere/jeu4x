@@ -1,6 +1,6 @@
 # REPORT-LABO-MUSIQUE — Labo de composition par code (tranche 1 du chapitre audio)
 
-**Statut : LIVRÉ EN LOCAL — ARRÊT-POUR-APPROBATION À L'OREILLE (rien poussé sans feu vert d'Erik).**
+**Statut : commit local, rien poussé. `menu` et `ancienne` VALIDÉS à l'oreille par Erik le 03/12 ; `medievale` recomposée en « Estampie de la Cour » (rév. 2) — verdict à l'oreille en attente.**
 
 Référence : `HANDOFF-LABO-MUSIQUE.md` (D1–D7, canon Erik 02/12).
 
@@ -10,11 +10,11 @@ Référence : `HANDOFF-LABO-MUSIQUE.md` (D1–D7, canon Erik 02/12).
 
 | Volet | Fichiers | Contenu |
 |---|---|---|
-| **L1** Moteur de lecture | `apps/web/src/lib/musique/types.ts`<br>`apps/web/src/lib/musique/sequenceur.ts`<br>`apps/web/src/lib/musique/lecteur.ts` | Séquenceur **100 % pur** (fréquences, gammes/modes, voicing d'accords ouvert, timeline, fenêtrage de boucle sans couture, bornage de gain, validation de partition) + façade Web Audio native mince (scheduler look-ahead 45 ms / fenêtre 220 ms, réverbe stéréo par convolution générée déterministiquement en mémoire, compresseur doux, 4 timbres : `nappe`, `pince`, `flute`, `percussion`, gestion explicite de l'autoplay policy). |
-| **L2** Partitions | `apps/web/src/lib/musique/partitions.json` | 3 thèmes complets (`menu`, `ancienne`, `medievale`), 60–90 s chacun, éditables sans code. |
+| **L1** Moteur de lecture | `apps/web/src/lib/musique/types.ts`<br>`apps/web/src/lib/musique/sequenceur.ts`<br>`apps/web/src/lib/musique/lecteur.ts` | Séquenceur **100 % pur** (fréquences, gammes/modes, voicing d'accord ouvert, timeline, fenêtrage de boucle sans couture, bornage de gain, validation de partition, signature rythmique `signatureDe`) + façade Web Audio native mince (scheduler look-ahead 45 ms / fenêtre 220 ms, réverbe stéréo par convolution générée déterministiquement en mémoire, compresseur doux, 4 timbres : `nappe`, `pince`, `flute`, `percussion`, gestion explicite de l'autoplay policy). |
+| **L2** Partitions | `apps/web/src/lib/musique/partitions.json` | 3 thèmes complets (`menu`, `ancienne`, `medievale`), 1:15 à 1:17 chacun, éditables sans code. |
 | **L3** Labo UI | `apps/web/src/pages/LaboMusique.svelte`<br>`apps/web/src/App.svelte` | Route client pur `#/labo-musique` (indépendante de la session), style or-sur-sombre scopé sur `main.labo-musique` (zéro règle globale `html`/`body`), bandeau « Cliquer pour activer le son », sélecteur des 3 thèmes, transport Play/Stop/Boucle, Volume musique, Tempo `×0,75 / ×1 / ×1,25`, métronome visuel, grille des mesures avec surlignage temps réel + bascule « Voir JSON ». |
-| **L4** Tests | `apps/web/tests/labo-musique.test.ts` | 11 tests : séquencement pur (fréquences/accords, durées cumulées, boucle sans gap ni chevauchement sur 2 cycles, multiplicateurs de tempo, bornage de gain), intégrité `partitions.json` (3 thèmes, champs requis, 100 % pitches/accords dans la gamme déclarée, tempo 70–100, durée 60–90 s), isolation client pur, compilation Svelte et câblage `#/labo-musique`. |
-| **L5** Captures | `devtmp/captures-labo-musique/` | `01-menu-initial.png` (bandeau autoplay + Menu), `02-ancienne-en-lecture.png` (audio actif + mesure surlignée + métronome), `03-medievale-tempo125.png` (signature 3/4 + tempo `×1,25` → 103 BPM) — viewport 1280×720. |
+| **L4** Tests | `apps/web/tests/labo-musique.test.ts` | 12 tests : séquencement pur (fréquences/accords, durées cumulées, boucle sans gap ni chevauchement sur 2 cycles, multiplicateurs de tempo, bornage de gain), intégrité `partitions.json` (3 thèmes, champs requis, 100 % pitches/accords dans la gamme déclarée, tempo 70–100 à la noire, durée 60–90 s), structure de l'Estampie (6/8, 36 mesures, bourdon uniquement, peau aux temps 1 et 4), isolation client pur, compilation Svelte et câblage `#/labo-musique`. |
+| **L5** Captures | `devtmp/captures-labo-musique/` | `01-menu-initial.png` (bandeau autoplay + Menu), `02-ancienne-en-lecture.png` (audio actif + mesure surlignée + métronome), `03-medievale-tempo125.png` (première médiévale, refusée — trace du tempo ×1,25), `04-medievale-estampie.png` (Estampie sélectionnée : 6/8, 36 mesures, métronome 6 temps) — viewport 1280×720. |
 | **D7** Licence | `assets-src/LICENSES.md` | Mention préparée en commentaire pour la soumission Steam (partitions originales assistées par code, synthèse Web Audio pure, zéro asset externe, aucun modèle audio génératif). |
 
 **Périmètre respecté** : zéro modification moteur (`packages/rules`), serveur (`apps/server`), protocole (`packages/shared`), `schemaVersion` inchangée (28), zéro intégration GameView/Lobby, zéro dépendance npm ajoutée, zéro asset audio binaire, coût Jev nul.
@@ -56,14 +56,17 @@ Conforme à D4, lisible et éditable sans code :
 ```
 
 - `"pitch": "R"` encode un silence pour les respirations de phrasé.
-- `accompagnement` : `"nappe"` (voicing ouvert fond./quinte/tierce+octave), `"bourdon"` (quinte ouverte tenue, couleur modale), `"arpege"` (égrené au timbre pincé) ou `"silence"`.
+- `accompagnement` : `"nappe"` (voicing ouvert fond./quinte/tierce+octave), `"bourdon"` (tonique + quinte tenues, couleur modale), `"arpege"` (égrené au timbre pincé) ou `"silence"`.
+- `denominateur` (optionnel, `4` par défaut) : unité des temps. À `8`, la signature s'affiche `n/8` et `tempo` est celui de la croche.
+- Contraintes du moteur : une seule ligne mélodique par mesure (un timbre par mesure), un mode d'accompagnement par mesure, percussions libres.
 - Tous les pitches (motifs **et** accords) sont vérifiés automatiquement dans la gamme déclarée par `validerPartition` / `pitchesHorsGamme`.
+- Les strains sont recopiés en clair dans le JSON (aucun générateur versionné) : une retouche du thème du luth de l'Estampie se reporte sur les mesures 1–7, 9–15 et 33–34.
 
 ---
 
 ## 3. Choix de composition par thème (pour calibrage / veto à l'oreille)
 
-### 1) `menu` — *Menu — Aube d'Empire*
+### 1) `menu` — *Menu — Aube d'Empire* — validé à l'oreille le 03/12
 - **Gamme / Tempo / Signature / Durée** : `D majeur` · `76 BPM` · `4/4` · 24 mesures (**1:15** / 75,79 s).
 - **Intention** : Accueillant, majestueux et lumineux ; respiration ample qui installe le jeu dès l'écran-titre sans fatiguer en boucle.
 - **Forme (A – B – A')** :
@@ -71,7 +74,7 @@ Conforme à D4, lisible et éditable sans code :
   - **B (m. 9–16)** : Développement plus brillant passant au `pince` (harpe) puis retour `flute` jusqu'à `D5`, ponctué de timbales douces sur `G → A → Bm → A → G → D → Em → A`.
   - **A' (m. 17–24)** : Reprise élargie (`D → A → Bm → G → D → Em → A → D`), cadence apaisée sur `D4` tenue avec arpège doux et respiration d'un temps pour un raccord sans couture vers m. 1 (`D`).
 
-### 2) `ancienne` — *Ère ancienne — Sables de l'Origine*
+### 2) `ancienne` — *Ère ancienne — Sables de l'Origine* — validée à l'oreille le 03/12
 - **Gamme / Tempo / Signature / Durée** : `D dorien` · `88 BPM` · `4/4` · 28 mesures (**1:16** / 76,36 s).
 - **Intention** : Couleur modale antique (la sixte majeure `B` du dorien sur l'accord de `G`), lyre pincée, bourdon en quinte ouverte et tambour sur cadre doux (frappes grave/aigu).
 - **Forme (Intro – A – B – A')** :
@@ -80,26 +83,33 @@ Conforme à D4, lisible et éditable sans code :
   - **B (m. 13–20)** : Épisode chantant « caravane » à la `flute` (roseau doux) sur `F → G → Am → C → G → F → Em → Am`, percussions allégées.
   - **A' (m. 21–28)** : Retour varié de la lyre (`Dm → C → G → F → Dm → C → Em → Dm`), décélération douce en m. 27–28 se fondant dans le bourdon `D5` de m. 1.
 
-### 3) `medievale` — *Ère médiévale — Chroniques de Pierre*
-- **Gamme / Tempo / Signature / Durée** : `A mineur` (éolien naturel) · `82 BPM` · `3/4` (ternaire médiéval) · 32 mesures (**1:10** / 70,24 s).
-- **Intention** : Solennel et diatonique sans sensible artificielle, nappes chorales/orgue doux, luth/harpe en arpèges de cour et mesure ternaire immédiatement distincte des deux autres thèmes.
-- **Forme (A – A' – B – A'')** :
-  - **A (m. 1–8)** : Nappes amples et motif conjoint au `pince` sur `Am → G → F → Em → Dm → Am → G → Am`.
-  - **A' (m. 9–16)** : Arpèges de luth + mélodie chantante à la `flute` jusqu'à `E5` sur `Am → C → G → Dm → F → C → G → Em`.
-  - **B (m. 17–24)** : Contraste lumineux dans le relatif majeur `C → G → F → C → Dm → Am → G → Em` avec timbale discrète.
-  - **A'' (m. 25–32)** : Retour solennel `Am → F → C → G → Dm → Em → G → Am` concluant par une cadence modale `G → Am` qui boucle sans rupture vers m. 1 (`Am`).
+### 3) `medievale` — *Ère médiévale — Estampie de la Cour* (rév. 2 du 03/12 — verdict à l'oreille en attente)
+La première version (« Chroniques de Pierre », La mineur 3/4 en nappes) a été refusée à l'oreille ; Erik a choisi l'option A « Estampie, danse de cour » parmi trois propositions.
+
+- **Gamme / Tempo / Signature / Durée** : `G mixolydien` (couleur cornemuse) · croche `168 BPM` (noire ≈ 84) · `6/8` · 36 mesures (**1:17** / 77,14 s).
+- **Intention** : danse de cour festive. Assise = bourdon tonique + quinte tenu (aucun accord complet, aucune nappe d'arpège) ; luth pincé qui tourne, refrain de flûte, tambourin (peau sur les temps 1 et 4, cymbalettes sur chaque croche, levée plus dense en fin de phrase).
+- **Forme ouvert / clos** (chaque strain joué deux fois, comme les puncta de l'estampie) :
+  - **Danse (ouverte), m. 1–8** : luth sur `G – F – C – G` ×2, demi-cadence descendante `D – C – B – A` en m. 4, finale ouverte sur `D` avec la figure médiévale « la sol fa sol ».
+  - **Danse (close), m. 9–16** : même strain, finale close sur `G` tenu.
+  - **Refrain (ouvert), m. 17–24** : flûte sur `Em – Dm – C – G` ×2, climax `E5` en m. 19, finale ouverte descendant `D – C – B – A` vers la reprise.
+  - **Refrain (clos), m. 25–32** : même strain, finale close `D – B – G – B` qui rend la main au luth.
+  - **Retour, m. 33–36** : thème du luth puis cadence descendue `D – B – G – D` ; le bourdon `G + D` est le même de part et d'autre du raccord, la boucle repart sur la mesure 1 sans couture.
+- **Écart assumé par rapport à la proposition** : la croche y était annoncée à 96 BPM sur 20 mesures. À 96, la pulsation tombait toutes les 1,9 s (lente berceuse, contraire au caractère dansant décrit) → croche à 168, 36 mesures pour conserver ~1:15. La noire équivalente (84) reste dans la fourchette 70–100 du handoff. Réglage possible au labo : `×0,75` (croche 126, 1:43) ou `×1,25` (croche 210, 1:02).
 
 ---
 
 ## 4. Vérifications
 
-- **Tests web (`pnpm --filter @game/web test`)** : **69 fichiers / 805 tests verts** (+11 tests `labo-musique.test.ts` ; `pas-global-html-body.test.ts` vert).
+- **Tests web (`pnpm --filter @game/web test`)** : **69 fichiers / 806 tests verts** (12 tests `labo-musique.test.ts` ; `pas-global-html-body.test.ts` vert).
 - **Typecheck (`pnpm --filter @game/web typecheck` / `svelte-check`)** : **0 erreur** (0 warning dans les fichiers ajoutés).
-- **Build (`pnpm --filter @game/web build`)** : **vert** (8,23 s).
+- **Build (`pnpm --filter @game/web build`)** : **vert** (8,39 s).
+- **Thèmes validés intacts** : le diff de `partitions.json` de la rév. 2 commence à la ligne du bloc `medievale` — `menu` et `ancienne` n'ont pas bougé.
 - **Vérification navigateur + captures (1280×720)** :
   - `devtmp/captures-labo-musique/01-menu-initial.png` — état initial (bandeau autoplay visible, Menu sélectionné, transport et grille de mesures).
   - `devtmp/captures-labo-musique/02-ancienne-en-lecture.png` — audio déverrouillé après clic, lecture active sur Ère ancienne, métronome 4 temps actif, mesure surlignée en or.
-  - `devtmp/captures-labo-musique/03-medievale-tempo125.png` — Ère médiévale en 3/4, tempo `×1,25` (103 BPM, durée 0:56), métronome 3 temps.
+  - `devtmp/captures-labo-musique/03-medievale-tempo125.png` — première médiévale (refusée) en 3/4, tempo `×1,25` (103 BPM), métronome 3 temps.
+  - `devtmp/captures-labo-musique/04-medievale-estampie.png` — Estampie sélectionnée : carte « G mixolydien · 168 BPM (croche) · 6/8 · 36 mes. », tempo « 168 BPM, croche », métronome 6 temps, grille des 36 mesures.
+- **Lecture de l'Estampie en direct dans le navigateur** : chronomètre allé de `0:01` à `0:33`, mesure 16 (« Danse close ») au bout de 33 s, soit 2,14 s par mesure comme prévu.
 
 ---
 
@@ -108,7 +118,6 @@ Conforme à D4, lisible et éditable sans code :
 Le labo est prêt pour écoute locale immédiate sur **[http://localhost:5174/#/labo-musique](http://localhost:5174/#/labo-musique)** (recharger la page si Vite était déjà ouvert).
 
 Points soumis au verdict d'Erik :
-1. **Menu (`menu`)** : verdict à l'oreille (garder / ajuster tempo, timbre, harmonie ou mélodie) ?
-2. **Ère ancienne (`ancienne`)** : verdict à l'oreille (lyre, bourdon, percussions) ?
-3. **Ère médiévale (`medievale`)** : verdict à l'oreille (nappes, 3/4, flûte/luth) ?
-4. **Feu vert push** (ou itération de composition par thème avant push) ?
+1. **`menu`** et **`ancienne`** : validés le 03/12, inchangés.
+2. **`medievale` — Estampie de la Cour** : verdict à l'oreille (caractère dansant, tempo de la croche, bourdon, tambourin, refrain de flûte) ?
+3. **Feu vert push** (ou nouvelle itération de composition avant push) ?

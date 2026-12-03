@@ -59,8 +59,10 @@ export interface PartitionTheme {
   tempo: number;
   /** Gamme déclarée (ex. "D majeur", "D dorien", "A mineur"). */
   gamme: string;
-  /** Nombre de temps par mesure (4 pour 4/4, 3 pour 3/4). */
+  /** Nombre de temps par mesure (4 pour 4/4, 3 pour 3/4, 6 pour 6/8). */
   tempsParMesure: number;
+  /** Unité des temps : 4 par défaut (x/4) ou 8 (x/8 — `tempo` est alors celui de la croche). */
+  denominateur?: number;
   /** Gain relatif propre au thème dans (0, 1]. */
   gainTheme: number;
   /** Mesures ordonnées constituant la pièce bouclable. */
