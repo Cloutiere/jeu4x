@@ -3,7 +3,8 @@
  * Types des partitions en données (partitions.json) et du moteur de lecture.
  */
 
-export type ThemeId = 'menu' | 'ancienne' | 'medievale';
+/** Identifiants : le menu, puis une musique par ère du jeu (cf. `ERA_ORDER` de @game/rules). */
+export type ThemeId = 'menu' | 'ancienne' | 'medievale' | 'industrielle';
 
 export type TimbreId = 'nappe' | 'pince' | 'flute' | 'percussion';
 

@@ -28,7 +28,7 @@ import type {
 
 export const CATALOGUE_PARTITIONS: CataloguePartitions = partitionsJson as CataloguePartitions;
 
-export const ORDRE_THEMES: readonly ThemeId[] = ['menu', 'ancienne', 'medievale'];
+export const ORDRE_THEMES: readonly ThemeId[] = ['menu', 'ancienne', 'medievale', 'industrielle'];
 
 export const FACTEURS_TEMPO: readonly FacteurTempo[] = [0.75, 1, 1.25];
 

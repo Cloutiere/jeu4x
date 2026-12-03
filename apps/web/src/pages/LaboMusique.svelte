@@ -397,7 +397,7 @@
 
   .themes {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.8rem;
   }
 
@@ -763,12 +763,22 @@
     line-height: 1.4;
   }
 
-  @media (max-width: 980px) {
+  /* 4 cartes de thème : 4 colonnes en large, 2 à mi-largeur, 1 en étroit. */
+  @media (max-width: 1100px) {
     .themes {
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+  }
+
+  @media (max-width: 980px) {
     .grille-mesures {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .themes {
+      grid-template-columns: 1fr;
     }
   }
 </style>

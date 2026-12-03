@@ -3,8 +3,9 @@
  * Couvre :
  *  - Séquencement pur (durées cumulées, boucle sans gap ni chevauchement,
  *    changement de tempo ×0,75 / ×1 / ×1,25, gain borné, fréquences et accords) ;
- *  - Intégrité de `partitions.json` (3 thèmes, champs requis, durées 60-90 s,
- *    tous les pitches dans la gamme déclarée) ;
+ *  - Intégrité de `partitions.json` (4 thèmes : menu + ancienne, médiévale,
+ *    industrielle ; champs requis, durées 60-90 s, tous les pitches dans la
+ *    gamme déclarée) ;
  *  - Isolation client pur + compilation et câblage de `LaboMusique.svelte`
  *    et de la route `#/labo-musique` dans `App.svelte`.
  */
@@ -149,14 +150,14 @@ describe('LABO-MUSIQUE — séquencement pur', () => {
 });
 
 describe('LABO-MUSIQUE — intégrité de partitions.json', () => {
-  it('contient les 3 thèmes canon (menu, ancienne, medievale) avec tous les champs requis', () => {
+  it('contient les 4 thèmes (menu, ancienne, medievale, industrielle) dans l’ordre du sélecteur', () => {
     const cles = Object.keys(CATALOGUE_PARTITIONS).sort();
-    expect(cles).toEqual(['ancienne', 'medievale', 'menu']);
-    expect(ORDRE_THEMES).toEqual(['menu', 'ancienne', 'medievale']);
+    expect(cles).toEqual(['ancienne', 'industrielle', 'medievale', 'menu']);
+    expect(ORDRE_THEMES).toEqual(['menu', 'ancienne', 'medievale', 'industrielle']);
     expect(FACTEURS_TEMPO).toEqual([0.75, 1, 1.25]);
   });
 
-  it.each(['menu', 'ancienne', 'medievale'] as ThemeId[])(
+  it.each(['menu', 'ancienne', 'medievale', 'industrielle'] as ThemeId[])(
     'thème %s : structure valide, pitches 100 %% dans la gamme déclarée, tempo 70-100 à la noire, durée 60-90 s',
     (id) => {
       const theme = CATALOGUE_PARTITIONS[id];
@@ -209,6 +210,42 @@ describe('LABO-MUSIQUE — intégrité de partitions.json', () => {
     expect(estampie.mesures.slice(0, 4).map((m) => m.accord)).toEqual(['G', 'F', 'C', 'G']);
     expect(estampie.mesures.slice(16, 20).map((m) => m.accord)).toEqual(['Em', 'Dm', 'C', 'G']);
   });
+
+  it('USINE À VAPEUR : 4/4 à 92 (32 mesures, 83 s), ostinato brisé sur chaque mesure, peau sur chaque temps sauf la respiration finale', () => {
+    const usine = CATALOGUE_PARTITIONS.industrielle;
+    expect(signatureDe(usine)).toBe('4/4');
+    expect(usine.gamme).toBe('B mineur');
+    expect(usine.mesures).toHaveLength(32);
+
+    const tl = construireTimeline(usine, 1);
+    expect(tl.dureeMesureSec).toBeCloseTo((4 * 60) / 92, 9);
+    expect(tl.dureeTotaleSec).toBeCloseTo((32 * 4 * 60) / 92, 6);
+
+    for (let i = 0; i < usine.mesures.length; i++) {
+      // Ostinato mécanique : 8 notes d'accord pincées par mesure, une par croche.
+      const ostinato = tl.evenements.filter((e) => e.mesureIndex === i && e.voix === 'accord');
+      expect(ostinato).toHaveLength(8);
+      ostinato.forEach((note, k) => {
+        expect(note.timbre).toBe('pince');
+        expect(note.debutSec).toBeCloseTo(tl.mesuresDebutSec[i]! + (k * tl.dureeMesureSec) / 8, 9);
+      });
+      // Peau sourde sur chacun des 4 temps, sauf les 4 dernières mesures (respiration).
+      const percussions = tl.evenements.filter((e) => e.mesureIndex === i && e.voix === 'percussion');
+      const peaux = percussions.filter((e) => e.coup === 'grave');
+      if (i < 28) expect(peaux.map((p) => p.tempsDansMesure)).toEqual([0, 1, 2, 3]);
+      else expect(percussions).toEqual([]);
+    }
+    // Forme : flûte (8) → luth (8) → flûte (16) ; levée vers D – Em – F#m au milieu.
+    const timbres = usine.mesures.map((m) => m.timbre);
+    expect(timbres.slice(0, 8).every((t) => t === 'flute')).toBe(true);
+    expect(timbres.slice(8, 16).every((t) => t === 'pince')).toBe(true);
+    expect(timbres.slice(16).every((t) => t === 'flute')).toBe(true);
+    expect(usine.mesures.slice(0, 4).map((m) => m.accord)).toEqual(['Bm', 'G', 'A', 'Bm']);
+    expect(usine.mesures.slice(8, 12).map((m) => m.accord)).toEqual(['D', 'Em', 'F#m', 'Bm']);
+    // La boucle revient par la dominante (A) vers la tonique (Bm).
+    expect(usine.mesures[31]!.accord).toBe('A');
+    expect(usine.mesures[0]!.accord).toBe('Bm');
+  });
 });
 
 describe('LABO-MUSIQUE — lecteur hors AudioContext + montage & câblage UI', () => {
@@ -253,6 +290,8 @@ describe('LABO-MUSIQUE — lecteur hors AudioContext + montage & câblage UI', (
     // La signature s'affiche via signatureDe (6/8 pour l'estampie, plus de « /4 » en dur).
     expect(srcLabo).toContain('signatureDe(');
     expect(srcLabo).not.toContain('tempsParMesure}/4');
+    // Le sélecteur loge les 4 thèmes (menu + 3 ères) sur une rangée en largeur normale.
+    expect(srcLabo).toContain('repeat(4, minmax(0, 1fr))');
     expect(srcLabo).not.toMatch(/:global\(\s*(html|body)[,\s)]/);
 
     // Câblage App.svelte : route #/labo-musique avant le garde-fou de session.

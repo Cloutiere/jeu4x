@@ -1689,5 +1689,651 @@
         ]
       }
     ]
+  },
+  "industrielle": {
+    "titre": "Ère industrielle — Usine à vapeur",
+    "intention": "Pouls régulier de locomotive en si mineur naturel : ostinato en croches, peau sourde à chaque temps, flûte en longues notes, passage de luth plus rythmé.",
+    "tempo": 92,
+    "gamme": "B mineur",
+    "tempsParMesure": 4,
+    "gainTheme": 0.9,
+    "mesures": [
+      {
+        "section": "Thème",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.76 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "Thème",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "G4", "duree": 3, "vel": 0.72 },
+          { "pitch": "A4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "Thème",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.7 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "C#5", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "Thème",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.7 },
+          { "pitch": "F#4", "duree": 2, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "Thème",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.76 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Thème",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.7 },
+          { "pitch": "A4", "duree": 1, "vel": 0.6 },
+          { "pitch": "G4", "duree": 1, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Thème",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "A4", "duree": 3, "vel": 0.72 },
+          { "pitch": "E4", "duree": 1, "vel": 0.58 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Thème",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "F#4", "duree": 4, "vel": 0.7 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "D",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "D4", "duree": 0.5, "vel": 0.68 },
+          { "pitch": "F#4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "F#4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "D5", "duree": 2, "vel": 0.74 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "B4", "duree": 0.5, "vel": 0.68 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "E4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "G4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "B4", "duree": 2, "vel": 0.72 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "F#m",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "A4", "duree": 0.5, "vel": 0.68 },
+          { "pitch": "C#5", "duree": 0.5, "vel": 0.72 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "F#4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "C#5", "duree": 2, "vel": 0.72 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "Bm",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.74 },
+          { "pitch": "C#5", "duree": 1, "vel": 0.62 },
+          { "pitch": "B4", "duree": 1, "vel": 0.66 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.75, "duree": 0.35, "vel": 0.08, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "D",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "D5", "duree": 0.5, "vel": 0.7 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "F#4", "duree": 0.5, "vel": 0.58 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.62 },
+          { "pitch": "D5", "duree": 2, "vel": 0.74 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "Em",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.7 },
+          { "pitch": "A4", "duree": 1, "vel": 0.6 },
+          { "pitch": "G4", "duree": 1, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "F#m",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "A4", "duree": 0.5, "vel": 0.68 },
+          { "pitch": "B4", "duree": 0.5, "vel": 0.64 },
+          { "pitch": "C#5", "duree": 0.5, "vel": 0.7 },
+          { "pitch": "A4", "duree": 0.5, "vel": 0.6 },
+          { "pitch": "F#4", "duree": 2, "vel": 0.66 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Levée",
+        "accord": "Bm",
+        "timbre": "pince",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "B4", "duree": 3, "vel": 0.72 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.34, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.29, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.23, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.09, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.75, "duree": 0.35, "vel": 0.08, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.76 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "G4", "duree": 3, "vel": 0.72 },
+          { "pitch": "A4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.7 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "C#5", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.7 },
+          { "pitch": "F#4", "duree": 2, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "F#5", "duree": 2, "vel": 0.8 },
+          { "pitch": "D5", "duree": 1, "vel": 0.66 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.74 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "G4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.7 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "C#5", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Sommet",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.3,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.76 },
+          { "pitch": "C#5", "duree": 1, "vel": 0.62 },
+          { "pitch": "B4", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.37, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.31, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.24, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.1, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Reprise",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "D5", "duree": 2, "vel": 0.76 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "F#4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Reprise",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "G4", "duree": 3, "vel": 0.72 },
+          { "pitch": "A4", "duree": 1, "vel": 0.6 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 0.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 1.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 2.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" },
+          { "temps": 3.5, "duree": 0.35, "vel": 0.07, "coup": "aigu" }
+        ]
+      },
+      {
+        "section": "Reprise",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.7 },
+          { "pitch": "B4", "duree": 1, "vel": 0.62 },
+          { "pitch": "C#5", "duree": 1, "vel": 0.68 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "Reprise",
+        "accord": "Bm",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.27,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.7 },
+          { "pitch": "F#4", "duree": 2, "vel": 0.64 }
+        ],
+        "percussion": [
+          { "temps": 0, "duree": 0.5, "vel": 0.32, "coup": "grave" },
+          { "temps": 1, "duree": 0.5, "vel": 0.22, "coup": "grave" },
+          { "temps": 2, "duree": 0.5, "vel": 0.28, "coup": "grave" },
+          { "temps": 3, "duree": 0.5, "vel": 0.22, "coup": "grave" }
+        ]
+      },
+      {
+        "section": "Respiration",
+        "accord": "Em",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "B4", "duree": 4, "vel": 0.66 }
+        ]
+      },
+      {
+        "section": "Respiration",
+        "accord": "F#m",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "A4", "duree": 2, "vel": 0.62 },
+          { "pitch": "C#5", "duree": 2, "vel": 0.68 }
+        ]
+      },
+      {
+        "section": "Respiration",
+        "accord": "G",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "B4", "duree": 2, "vel": 0.66 },
+          { "pitch": "D5", "duree": 2, "vel": 0.7 }
+        ]
+      },
+      {
+        "section": "Respiration",
+        "accord": "A",
+        "timbre": "flute",
+        "accompagnement": "arpege",
+        "velAccord": 0.24,
+        "motif": [
+          { "pitch": "C#5", "duree": 4, "vel": 0.7 }
+        ]
+      }
+    ]
   }
 }
