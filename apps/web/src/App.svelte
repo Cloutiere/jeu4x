@@ -9,6 +9,7 @@
   //           catalogue par catégories, isolement, avant/après, notes de session).
   import { onMount } from 'svelte';
   import { session, loadSession } from './lib/session.js';
+  import { obtenirServiceAudioApp } from './lib/musique/audio-app.js';
   import Login from './pages/Login.svelte';
   import Lobby from './pages/Lobby.svelte';
   import Attente from './pages/Attente.svelte';
@@ -68,13 +69,36 @@
     route = parseHash();
   }
 
+  // AUDIO-2A (D2/D5) : un seul point de câblage au niveau app — premier geste
+  // utilisateur = déverrouillage audio, puis navigation = continuité entre
+  // écrans d'accueil (login/lobby/attente) et fondu de sortie en partie.
+  const audio = obtenirServiceAudioApp();
+  function surPremierGeste(): void {
+    audio.demarrerApresGeste();
+    window.removeEventListener('pointerdown', surPremierGeste);
+    window.removeEventListener('keydown', surPremierGeste);
+  }
+
   onMount(() => {
     window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('pointerdown', surPremierGeste);
+    window.addEventListener('keydown', surPremierGeste);
     void loadSession().then((me) => {
       // Connecté et atterrissage par défaut → lobby.
       if (me && route.page === 'login') window.location.hash = '#/lobby';
     });
-    return () => window.removeEventListener('hashchange', onHashChange);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('pointerdown', surPremierGeste);
+      window.removeEventListener('keydown', surPremierGeste);
+    };
+  });
+
+  // AUDIO-2A (D5) : écran courant du service audio (accueil ↔ partie).
+  $effect(() => {
+    audio.entrerEcran(
+      route.page === 'game' || route.page === 'debug' ? 'partie' : 'accueil',
+    );
   });
 </script>
 

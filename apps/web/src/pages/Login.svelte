@@ -4,6 +4,7 @@
   // les échecs OAuth reviennent ici avec ?loginError=1 (redirection serveur).
   import { onMount } from 'svelte';
   import { apiBase } from '../lib/net.js';
+  import PanneauAudio from '../components/PanneauAudio.svelte';
 
   let name = $state('');
   let stub = $state(true);
@@ -33,6 +34,8 @@
 </script>
 
 <main class="login">
+  <!-- AUDIO-2A (D2/D3) : bandeau autoplay + mini-icône réglages coin d'écran. -->
+  <PanneauAudio variante="coin" />
   <h1>4X multijoueur asynchrone</h1>
   <p>Connectez-vous pour rejoindre le lobby.</p>
 

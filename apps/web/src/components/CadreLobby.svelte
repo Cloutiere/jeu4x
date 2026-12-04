@@ -7,6 +7,7 @@
    * code pour le langage visuel or-sur-sombre (demande Erik 27/09).
    */
   import { logout, session } from '../lib/session.js';
+  import PanneauAudio from './PanneauAudio.svelte';
   import type { Snippet } from 'svelte';
 
   interface Props {
@@ -29,6 +30,8 @@
         <p class="tagline">Explore <span>·</span> Expand <span>·</span> Endure</p>
       </div>
       <div class="compte panneau">
+        <!-- AUDIO-2A (D3) : icône 🔊 + popover réglages dans l'en-tête. -->
+        <PanneauAudio variante="entete" />
         <span class="compte-nom">Connecté : {$session ? $session.name : '—'}</span>
         <button type="button" class="or-texte" onclick={logout}>Déconnexion</button>
       </div>
