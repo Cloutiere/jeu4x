@@ -1,6 +1,6 @@
 # REPORT-MUSIQUE-ERE-MODERNE — 5ᵉ thème du labo : Ère moderne « Âge des Étoiles »
 
-**Statut : commit LOCAL (aucun push) — arrêt-pour-approbation à l'OREILLE.**
+**Statut : ACCEPTÉE — poussée et déployée (`a6d282e` sur origin/main, Deploy success, prod 200 ; vérifié par le pilot le 04/12 : thème `moderne` présent dans le bundle servi). Thème VALIDÉ à l'oreille par Erik, comme les quatre autres. La section 5 ci-dessous est le compte rendu de l'arrêt-pour-approbation d'origine : ses deux verdicts sont clos.**
 Référence : `HANDOFF-MUSIQUE-ERE-MODERNE.md` (D1–D7), dans la continuité de `HANDOFF-LABO-MUSIQUE.md` (`0babf78`, `d6d997b`, `adf61ca`).
 
 ---

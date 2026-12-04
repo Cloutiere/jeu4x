@@ -51,7 +51,7 @@ Data-driven (zéro durcissement), test-first citant les R-xx, déterminisme (RNG
 
 ## 4. État actuel (15/11 — la vue synthétique est dans PROJET.md)
 
-**Suites vertes au 15/11** (rules **1215** / server 544 / web 793 / jev-port 52 / sableuse 228), `schemaVersion` **28**, Deploy SUCCESS sur `29b0c17` (SANCTUAIRE), prod 200.
+**Suites vertes au 04/12** (rules **1229** / server 544 / web **810** / jev-port **66** / sableuse 228), `schemaVersion` **28**, Deploy success sur `a6d282e` (AUDIO tranche 1), prod 200.
 
 ### Le chapitre siège est CLOS (10-15/11 — 7 mécanismes empilés, tous mechanism-first, tous poussés et vérifiés)
 
@@ -61,12 +61,16 @@ La chaîne complète, dans l'ordre : **1. GATE R-190** (`33d8379`→`bbafd98` �
 
 Canon de combat complet (BATAILLE-COMPLETE `11b285b`, CANON-SIEGE `b43f298` bonus ville 0,25 + soin, COHABITATION-HOSTILE `138dece`, T3 Muraille `1e63239`) ; ARMEE-STRENGTH (`e0b67b9` — armées ×3 attaque ET défense) ; chapitre IA Jev complet (croître/choisir/conquérir/guerres vivantes, victoires 15 % au banc) ; UI niveau AAA ; triage prod admin opérationnel ;fix praticabilité oscillation (`58ecdd2`).
 
-### 🔶 LA PROCHAINE MISSION DU PILOT (déjà arbitrée par Erik — il ne reste que les handoffs À ÉCRIRE)
+### Le 15/11 → 04/12 en bref (tout poussé, vérifié par le pilot)
 
-**Les améliorations culture** — tout est déjà tranché, les deux propositions sont livrées et validées :
-1. **Sanctuaire V1 ACTÉE** (voir `docs/historique/rapports/PROPO-BATIMENT-CULTURE.md`) : bâtiment **20 marteaux, +1 culture flat/tour, sans tech** — comble le trou t1→Temple (seule la capitale produit via le Palais) ; échelle lisible 20 → 40 (Temple) → 160 (Cathédrale) ; Stonehenge ne le multiplie PAS ; Communisme ne l'annule pas ; ~10 lignes moteur, ~30-45 min ; banc : tour du 1ᵉʳ palier culturel avant t60-t80 (⚠ au banc la victoire culturelle reste humaine-seule).
-2. **Pression culturelle défensive — 7 tranchés VALIDÉS par Erik le 14/11** (voir `docs/historique/rapports/PROPO-PRESSION-CULTURELLE-DEFENSIVE.md`) : `pressionCulturelle(cities, tile, nation)` pure (Σ culture/tour des villes ≤ 3 anneaux, atténuation ×1/×0,5/×0,25) → paliers 5/10/20 → **+10/+20/+30 %** comme `CombatMod` défensif (`bot.json`/`culture.json` data-driven, ~40-60 lignes) ; bonus nul au démarrage (capital pop 3 = 3 < 5 — il faut investir/grandir/densifier) ; défensif pur (pas d'attaque) ; villes capturées : les merveilles survivantes pressent pour le nouveau propriétaire ; anarchie → pression 0 ; tranches 2/3 (affichage, pression offensive/conversion) au backlog. ⚠ Interaction : durcit encore les chutes au banc — critère défense actuel doit rester vert, l'effet réel s'arbitre à l'œil.
-**Ordre recommandé** : Sanctuaire d'abord (tranche 1, mini-mission), pression ensuite (tranche 2) — la pression consomme la culture que le Sanctuaire produit. Puis tranche B (L3 veto production, dernière du plan défense), puis miroir Jev vs Jev / atelier Zii.
+- **Culture** : Sanctuaire (`29b0c17`) + PRESSION-CULTURELLE (`61a195f`, T-53 / R-163) — livrées et acceptées ; verdict à l'œil Erik vs Jev.
+- **FOND-LOBBY** (`2059994`) : `LaboCulture.svelte` posait un `:global(html, body)` opaque qui masquait le fond du lobby depuis le 02/10 ; fix + test anti-récidive `pas-global-html-body.test.ts`.
+- **DECLARATION-OPPORTUNISTE** (`2ad06db`), à la suite du diagnostic ZGFV42 (guerre déclarée à un rival jamais rencontré) — canon Erik 16/11 : Jev ne déclare la guerre que sur une **ville vue** (contact réel + délai 10 tours, marche ≤ 5 tours, survivabilité ≥ 1,0) ; cas aveugle supprimé ; le condensé ne porte plus les techs ni la trésorerie d'un rival. 🔶 Banc Jev : 0 guerre/10 — à l'œil.
+- **AUDIO tranche 1** (`0babf78` → `a6d282e`) : labo `#/labo-musique`, 5 thèmes validés à l'oreille. Composition **par code** (partitions en données + Web Audio pur), pas de modèle audio génératif.
+
+### 🔶 LA PROCHAINE MISSION DU PILOT : cadrer l'AUDIO tranche 2
+
+Intégration au jeu, à cadrer avec Erik avant tout handoff : musique par ère en partie, effets sonores sur les événements moteur, réglages volume/mute, raccourci du labo au lobby. Leviers déjà posés : position Steam consignée à `assets-src/LICENSES.md` ; SoundFonts libres possibles si l'oreille les réclame ; enclume et sifflet de vapeur pour « Usine à vapeur » si réclamés. Les règles d'engagement et les valeurs se règlent au labo avec Erik.
 
 **Triage prod opérationnel (outil majeur)** : Erik donne un CODE DE PARTIE, le pilot tire tout via les routes admin (`/admin/game/<CODE>` dump, `/trace?turn=N` — paramètre **turn**, rétention 20 tours, `/jev?tour=N`) avec le `ADMIN_TOKEN` du `.dev.vars` local (= prod). Dumps récents archivés à `devtmp/etat-<CODE>/` (D3UUQJ, GZJQZX, NP8JEE…). Les agents diagnostiquent la prod avec ce canal — les tour-par-tour de GZJQZX ont fondé tout le chapitre siège.
 
@@ -92,10 +96,10 @@ Canon de combat complet (BATAILLE-COMPLETE `11b285b`, CANON-SIEGE `b43f298` bonu
 ## 7. Ta première action (posture de reprise du 15/11)
 
 1. **Prendre connaissance de l'état** : PROJET.md (état du jeu), ce document §3-§5 (rituel + pièges), `git log` récent (le chapitre siège 10-15/11 a produit ~20 missions — tout est archivé à `docs/historique/`).
-2. **Aucune mission d'agent en cours** (CONVERGENCE-FINALE `9ea42ff` clôture le chapitre siège le 15/11). Vérifier quand même l'état du dépôt avant d'écrire — Erik pilote parfois en parallèle.
-3. **✅ PREMIÈRE TÂCHE : handoffs culture — Sanctuaire FAIT ET ACCEPTÉ** (`29b0c17`, 15/11 — livrée, banc AVANT/APRÈS vérifié, Deploy SUCCESS + prod 200 vérifiés via API ; handoff + `REPORT-SANCTUAIRE.md` archivés à `docs/historique/`. Piège consigné : `cultureGains` multipliait tout le flat par `palaceCultureMult` → accumulateur `civilFlat` séparé ajouté APRÈS la ligne Monarchie ; critère banc « 1ᵉʳ palier ≤t60-80 » NON discriminant — déjà vrai avant, verdict à l'œil en prod) :
-   - **HANDOFF-PRESSION-CULTURELLE : À ÉCRIRE (mission suivante)** : les 7 tranchés sont validés (voir `docs/historique/rapports/PROPO-PRESSION-CULTURELLE-DEFENSIVE.md` §2-§4 : `pressionCulturelle` pure + paliers 5/10/20 → +10/20/30 % en `CombatMod`, factorisation des 3 sites de défense de `turn.ts`) — la pression consomme la culture que le Sanctuaire produit (maintenant en place : bon banc de test).
-   - **Ordre** : Sanctuaire d'abord (la pression consomme la culture qu'il produit), sérialisés (canon une-seule-mission) ; après eux, tranche B (L3 veto production) reste à cadrer.
+2. **Aucune mission d'agent en cours** au 04/12 (AUDIO tranche 1 poussée et vérifiée). Vérifier quand même l'état du dépôt avant d'écrire — Erik pilote parfois en parallèle.
+3. **✅ Fait et accepté (15/11 → 04/12)** : Sanctuaire, PRESSION-CULTURELLE, FOND-LOBBY, DECLARATION-OPPORTUNISTE, LABO-MUSIQUE + MUSIQUE-ERE-MODERNE — tous poussés, Deploy vérifiés, archivés à `docs/historique/`. Trois verdicts à l'œil restent ouverts : culture (sièges près du cœur culturel), déclaration (la guerre suit une rencontre et nomme une ville), et l'écoute des thèmes en jeu dès la tranche 2.
+   - **À écrire ensuite** : HANDOFF de l'AUDIO tranche 2, après cadrage avec Erik (voir §4).
+   - **Canon une-seule-mission** : rien d'autre ne se lance en parallèle ; les diagnostics (zéro code) peuvent tourner à côté.
 4. **La main est aussi à Erik** : il joue contre le Jev complet en prod — c'est l'arbitre RÉEL du chapitre siège tout entier (les bancs ne peuvent pas trancher le ressenti). Ses retours de partie (codes GZJQZX-style) ouvrent les diagnostics.
 5. **Les pièges récents** : cache vitest à la RACINE avant re-mesure ; banc via tsx ; jev-port via `vitest.jev.config.ts` ; UN SEUL worker 8787 ; la trace prod prend `?turn=` ; les fichiers personnels d'Erik (images, Techtree/, PDF) ne se committent JAMAIS ; voir §5 pour la liste complète à jour.
 6. Rappels : les règles d'engagement et les valeurs se règlent au labo avec Erik ; Recraft = plan payant, déclaration IA obligatoire à la soumission Steam ; ne jamais itérer en prod ; les verdicts de design subjectif (visuel, fluidité, voix) sont des ARRÊTS-POUR-APPROBATION.

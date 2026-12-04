@@ -1,6 +1,6 @@
 # REPORT-LABO-MUSIQUE — Labo de composition par code (tranche 1 du chapitre audio)
 
-**Statut : commits locaux, rien poussé. `menu`, `ancienne` et `medievale` (« Estampie de la Cour ») VALIDÉS à l'oreille par Erik le 03/12 ; 4e thème `industrielle` (« Usine à vapeur », rév. 3) — verdict à l'oreille en attente.**
+**Statut : ACCEPTÉE — poussée et déployée (`0babf78` → `adf61ca`, origin/main `a6d282e`, Deploy success, prod 200 ; vérifié par le pilot le 04/12). Les 5 thèmes du catalogue sont VALIDÉS à l'oreille par Erik, dont `industrielle` (« Usine à vapeur »). La section 5 ci-dessous est le compte rendu de l'arrêt-pour-approbation d'origine : ses questions sont closes.**
 
 Référence : `HANDOFF-LABO-MUSIQUE.md` (D1–D7, canon Erik 02/12).
 
