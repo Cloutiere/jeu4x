@@ -4,7 +4,7 @@
  */
 
 /** Identifiants : le menu, puis une musique par ère du jeu (cf. `ERA_ORDER` de @game/rules). */
-export type ThemeId = 'menu' | 'ancienne' | 'medievale' | 'industrielle';
+export type ThemeId = 'menu' | 'ancienne' | 'medievale' | 'industrielle' | 'moderne';
 
 export type TimbreId = 'nappe' | 'pince' | 'flute' | 'percussion';
 

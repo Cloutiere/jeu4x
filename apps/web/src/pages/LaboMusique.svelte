@@ -397,13 +397,13 @@
 
   .themes {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0.8rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.65rem;
   }
 
   .carte-theme {
     text-align: left;
-    padding: 0.75rem 0.9rem;
+    padding: 0.7rem 0.75rem;
     cursor: pointer;
     color: var(--texte, #e9e4d3);
     display: flex;
@@ -763,7 +763,7 @@
     line-height: 1.4;
   }
 
-  /* 4 cartes de thème : 4 colonnes en large, 2 à mi-largeur, 1 en étroit. */
+  /* 5 cartes de thème : 5 colonnes en large (1280+ et 1920+), 2 à mi-largeur, 1 en étroit. */
   @media (max-width: 1100px) {
     .themes {
       grid-template-columns: repeat(2, minmax(0, 1fr));

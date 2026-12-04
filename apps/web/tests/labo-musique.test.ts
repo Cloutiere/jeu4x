@@ -3,9 +3,9 @@
  * Couvre :
  *  - Séquencement pur (durées cumulées, boucle sans gap ni chevauchement,
  *    changement de tempo ×0,75 / ×1 / ×1,25, gain borné, fréquences et accords) ;
- *  - Intégrité de `partitions.json` (4 thèmes : menu + ancienne, médiévale,
- *    industrielle ; champs requis, durées 60-90 s, tous les pitches dans la
- *    gamme déclarée) ;
+ *  - Intégrité de `partitions.json` (5 thèmes : menu + ancienne, médiévale,
+ *    industrielle, moderne ; champs requis, durées 60-90 s, tous les pitches
+ *    dans la gamme déclarée) ;
  *  - Isolation client pur + compilation et câblage de `LaboMusique.svelte`
  *    et de la route `#/labo-musique` dans `App.svelte`.
  */
@@ -27,6 +27,7 @@ import {
   extraireFenetreBoucle,
   notesAccord,
   pitchesHorsGamme,
+  pitchVersMidi,
   positionDe,
   signatureDe,
   validerPartition,
@@ -150,14 +151,14 @@ describe('LABO-MUSIQUE — séquencement pur', () => {
 });
 
 describe('LABO-MUSIQUE — intégrité de partitions.json', () => {
-  it('contient les 4 thèmes (menu, ancienne, medievale, industrielle) dans l’ordre du sélecteur', () => {
+  it('contient les 5 thèmes (menu, ancienne, medievale, industrielle, moderne) dans l’ordre du sélecteur', () => {
     const cles = Object.keys(CATALOGUE_PARTITIONS).sort();
-    expect(cles).toEqual(['ancienne', 'industrielle', 'medievale', 'menu']);
-    expect(ORDRE_THEMES).toEqual(['menu', 'ancienne', 'medievale', 'industrielle']);
+    expect(cles).toEqual(['ancienne', 'industrielle', 'medievale', 'menu', 'moderne']);
+    expect(ORDRE_THEMES).toEqual(['menu', 'ancienne', 'medievale', 'industrielle', 'moderne']);
     expect(FACTEURS_TEMPO).toEqual([0.75, 1, 1.25]);
   });
 
-  it.each(['menu', 'ancienne', 'medievale', 'industrielle'] as ThemeId[])(
+  it.each(['menu', 'ancienne', 'medievale', 'industrielle', 'moderne'] as ThemeId[])(
     'thème %s : structure valide, pitches 100 %% dans la gamme déclarée, tempo 70-100 à la noire, durée 60-90 s',
     (id) => {
       const theme = CATALOGUE_PARTITIONS[id];
@@ -246,6 +247,91 @@ describe('LABO-MUSIQUE — intégrité de partitions.json', () => {
     expect(usine.mesures[31]!.accord).toBe('A');
     expect(usine.mesures[0]!.accord).toBe('Bm');
   });
+
+  it('ÂGE DES ÉTOILES : 4/4 à 100 (36 mesures, 86 s), nappes amples sans ostinato, forme A-B-A\'-C-Retour avec climax fanfare en C', () => {
+    const moderne = CATALOGUE_PARTITIONS.moderne;
+    const usine = CATALOGUE_PARTITIONS.industrielle;
+    expect(moderne.titre).toBe('Ère moderne — Âge des Étoiles');
+    expect(signatureDe(moderne)).toBe('4/4');
+    expect(moderne.tempo).toBe(100);
+    expect(moderne.gamme).toBe('E mineur');
+    expect(moderne.mesures).toHaveLength(36);
+
+    const tl = construireTimeline(moderne, 1);
+    expect(tl.dureeMesureSec).toBeCloseTo((4 * 60) / 100, 9);
+    expect(tl.dureeTotaleSec).toBeCloseTo((36 * 4 * 60) / 100, 6);
+
+    // Boucle sans couture sur 2 cycles (ni gap ni chevauchement).
+    const pas = 0.05;
+    const fin = tl.dureeTotaleSec * 2;
+    const collectes = [];
+    for (let t = 0; t < fin; t += pas) {
+      collectes.push(...extraireFenetreBoucle(tl, t, Math.min(fin, t + pas), true));
+    }
+    expect(collectes).toHaveLength(tl.evenements.length * 2);
+
+    // Assise = nappes amples uniquement (aucun ostinato mécanique « arpege »).
+    for (let i = 0; i < moderne.mesures.length; i++) {
+      expect(moderne.mesures[i]!.accompagnement).toBe('nappe');
+      const accords = tl.evenements.filter((e) => e.mesureIndex === i && e.voix === 'accord');
+      expect(accords.length).toBeGreaterThanOrEqual(3);
+      for (const accord of accords) {
+        expect(accord.timbre).toBe('nappe');
+        expect(accord.dureeSec).toBeCloseTo(tl.dureeMesureSec, 9);
+      }
+    }
+
+    // Forme A (8) → B (8) → A' (8) → C (Fanfare) (8) → Retour (4).
+    const sections = moderne.mesures.map((m) => m.section);
+    expect(sections.slice(0, 8).every((s) => s === 'A')).toBe(true);
+    expect(sections.slice(8, 16).every((s) => s === 'B')).toBe(true);
+    expect(sections.slice(16, 24).every((s) => s === "A'")).toBe(true);
+    expect(sections.slice(24, 32).every((s) => s === 'C (Fanfare)')).toBe(true);
+    expect(sections.slice(32).every((s) => s === 'Retour')).toBe(true);
+
+    // Timbres : flûte sur A, pincé aérien sur B, retour flûte sur A', climax C et Retour.
+    const timbres = moderne.mesures.map((m) => m.timbre);
+    expect(timbres.slice(0, 8).every((t) => t === 'flute')).toBe(true);
+    expect(timbres.slice(8, 16).every((t) => t === 'pince')).toBe(true);
+    expect(timbres.slice(16).every((t) => t === 'flute')).toBe(true);
+
+    // Ouverture harmonique : démarre en mineur voisin (Em → Bm7), s'ouvre en majeur (G → D) sur B et C.
+    expect(moderne.mesures.slice(0, 4).map((m) => m.accord)).toEqual(['Em', 'Bm7', 'Cmaj7', 'D']);
+    expect(moderne.mesures.slice(8, 12).map((m) => m.accord)).toEqual(['G', 'D', 'Em7', 'Cmaj7']);
+    expect(moderne.mesures.slice(24, 28).map((m) => m.accord)).toEqual(['G', 'D', 'Em', 'Cmaj7']);
+
+    // Climax identifiable sur C (m. 25-32) : sommet mélodique (A5) + vélocité moyenne > A et Retour.
+    const maxMidiTranche = (deb: number, finIdx: number) =>
+      Math.max(
+        ...moderne.mesures
+          .slice(deb, finIdx)
+          .flatMap((m) => m.motif.filter((n) => n.pitch !== 'R').map((n) => pitchVersMidi(n.pitch))),
+      );
+    const velMoyTranche = (deb: number, finIdx: number) => {
+      const notes = moderne.mesures.slice(deb, finIdx).flatMap((m) => m.motif.filter((n) => n.pitch !== 'R'));
+      return notes.reduce((s, n) => s + n.vel, 0) / notes.length;
+    };
+    expect(maxMidiTranche(24, 32)).toBe(pitchVersMidi('A5'));
+    expect(maxMidiTranche(24, 32)).toBeGreaterThan(maxMidiTranche(0, 8));
+    expect(maxMidiTranche(24, 32)).toBeGreaterThan(maxMidiTranche(32, 36));
+    expect(velMoyTranche(24, 32)).toBeGreaterThan(velMoyTranche(0, 8));
+    expect(velMoyTranche(24, 32)).toBeGreaterThan(velMoyTranche(32, 36));
+
+    // Percussion timbale + cymbale (aigu) plus présente que dans « Usine à vapeur ».
+    const percuModerne = tl.evenements.filter((e) => e.voix === 'percussion');
+    const percuUsine = construireTimeline(usine, 1).evenements.filter((e) => e.voix === 'percussion');
+    const timbalesModerne = percuModerne.filter((e) => e.coup === 'timbale');
+    const timbalesUsine = percuUsine.filter((e) => e.coup === 'timbale');
+    expect(timbalesModerne.length).toBeGreaterThan(timbalesUsine.length);
+    const maxAiguModerne = Math.max(...percuModerne.filter((e) => e.coup === 'aigu').map((e) => e.vel));
+    const maxAiguUsine = Math.max(...percuUsine.filter((e) => e.coup === 'aigu').map((e) => e.vel));
+    expect(maxAiguModerne).toBeGreaterThan(maxAiguUsine);
+
+    // Cadence finale vers le début : Bm7 avec respiration finale (R) qui revient sur Em.
+    expect(moderne.mesures[35]!.accord).toBe('Bm7');
+    expect(moderne.mesures[35]!.motif.at(-1)?.pitch).toBe('R');
+    expect(moderne.mesures[0]!.accord).toBe('Em');
+  });
 });
 
 describe('LABO-MUSIQUE — lecteur hors AudioContext + montage & câblage UI', () => {
@@ -290,8 +376,8 @@ describe('LABO-MUSIQUE — lecteur hors AudioContext + montage & câblage UI', (
     // La signature s'affiche via signatureDe (6/8 pour l'estampie, plus de « /4 » en dur).
     expect(srcLabo).toContain('signatureDe(');
     expect(srcLabo).not.toContain('tempsParMesure}/4');
-    // Le sélecteur loge les 4 thèmes (menu + 3 ères) sur une rangée en largeur normale.
-    expect(srcLabo).toContain('repeat(4, minmax(0, 1fr))');
+    // Le sélecteur loge les 5 thèmes (menu + 4 ères) sur une rangée en largeur normale.
+    expect(srcLabo).toContain('repeat(5, minmax(0, 1fr))');
     expect(srcLabo).not.toMatch(/:global\(\s*(html|body)[,\s)]/);
 
     // Câblage App.svelte : route #/labo-musique avant le garde-fou de session.
