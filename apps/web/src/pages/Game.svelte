@@ -17,6 +17,7 @@
   import type { Hex } from '@game/rules';
   import { CULTURE, GOVERNMENTS, TECHS, WONDERS, angkorEligibleWonders, conversionGains, cityGoldMultOf, empireGoldMultOf, settledGpMultiplier, nextEconomyMilestone, allKnownTechs, interiorCitizenFor, activeTraitsOf, blocagesFinDeTour, libelleBlocageFinDeTour } from '@game/rules';
   import { civName, civLeader } from '../lib/labels.js';
+  import { obtenirServiceAudioApp, type EreJoueur } from '../lib/musique/audio-app.js';
   // RAPPORT-ENGAGEMENT : libellés des types d'unités + id barbare.
   import { BARBARIAN_ID, unitType } from '@game/rules';
   import { nationDe } from '../lib/nations.js';
@@ -1132,6 +1133,13 @@
   const myEra = $derived.by(() => {
     const id = myEngineId($view);
     return (id && $view.state ? $view.state.players[id]?.era : null) ?? 'ancienne';
+  });
+  // AUDIO-2B : UN point de câblage — l'ère du joueur portée par l'état filtré
+  // (fog canon, jamais celle d'un rival) pilote le thème de partie. Même ère
+  // re-broadcastée = aucune action (D4) ; montage = ère actuelle directe (D5).
+  const audio = obtenirServiceAudioApp();
+  $effect(() => {
+    audio.entrerEcran('partie', { ere: myEra as EreJoueur });
   });
   const myCivTraits = $derived(myCivId === 'neutre' ? [] : activeTraitsOf({ civId: myCivId, era: myEra }));
     const myCivTooltip = $derived.by(() => {

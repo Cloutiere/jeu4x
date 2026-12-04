@@ -13,6 +13,22 @@
  *   d'accueil ; entrer en partie = fondu de sortie (prépare 2b) ;
  * - D6 : volume par défaut 60 %, mute par défaut NON.
  *
+ * AUDIO-2B — musique par ère en partie (HANDOFF-AUDIO-2B) :
+ * - D1 : l'ère suivie est celle de la NATION DU JOUEUR (état filtré), jamais
+ *   celle d'un rival (fog canon) ;
+ * - D2 : volume en partie = réglage × 0,70 (FACTEUR_VOLUME_PARTIE) ; le
+ *   réglage curseur reste maître, le mute reste total ;
+ * - D3 : table ère→thème data-driven (TABLE_ERE_VERS_THEME) ;
+ * - D4 : changement d'ère = FONDU ENCHAÎNÉ (~2 s) sans coupure sèche ; même
+ *   ère re-broadcastée = aucune action. Le lecteur ne sait pas enchaîner deux
+ *   thèmes sans restart : le service fait jouer l'ancien et le nouveau sur
+ *   DEUX instances de lecteur (fabrique injectable) et les croise par
+ *   setVolume — zéro modif lecteur.ts / sequenceur.ts ;
+ * - D5 : reprise d'une partie en cours = thème de l'ère ACTUELLE direct ;
+ * - D6 : la salle d'attente reste sur le thème Menu ;
+ * - D7 : fin de partie = fondu de sortie, retour accueil = Menu pleine
+ *   réglage (le ×0,70 ne contamine pas le lobby).
+ *
  * Architecture miroir du labo : la machine d'état est PURE et testable sans
  * AudioContext (lecteur et stockage injectables) ; le singleton de l'app ne
  * fait que câbler la façade réelle. Le fondu de sortie est obtenu SANS
@@ -20,13 +36,29 @@
  * puis stop() après la durée du fondu.
  */
 import { creerLecteurMusique } from './lecteur.js';
-import type { EtatLecteur } from './types.js';
+import type { EtatLecteur, ThemeId } from './types.js';
 
 export const CLE_REGLAGES_AUDIO = 'audio.reglages';
 export const VOLUME_DEFAUT = 0.6;
 const DUREE_FONDU_MS_DEFAUT = 1200;
 
+// AUDIO-2B
+export const FACTEUR_VOLUME_PARTIE = 0.7;
+const DUREE_FONDU_ENCHAINE_MS_DEFAUT = 2000;
+const PAS_FONDU_ENCHAINE_MS = 100;
+
 export type EcranAudio = 'accueil' | 'partie';
+
+/** AUDIO-2B D1 — l'ère de la nation du joueur (miroir `TechEra` des règles, même nommage). */
+export type EreJoueur = 'ancienne' | 'medievale' | 'industrielle' | 'moderne';
+
+/** AUDIO-2B D3 — table ère→thème data-driven (renommer un thème = éditer ici). */
+export const TABLE_ERE_VERS_THEME: Record<EreJoueur, ThemeId> = {
+  ancienne: 'ancienne',
+  medievale: 'medievale',
+  industrielle: 'industrielle',
+  moderne: 'moderne',
+};
 
 export interface ReglagesAudio {
   volume: number;
@@ -46,6 +78,10 @@ export interface EtatAppAudio {
   volume: number;
   /** Écran courant : 'accueil' (login/lobby/attente) ou 'partie'. */
   ecran: EcranAudio;
+  /** AUDIO-2B : ère courante du joueur en partie (null hors partie). */
+  ere: EreJoueur | null;
+  /** AUDIO-2B : thème de partie en lecture (null si aucun). */
+  themePartie: ThemeId | null;
 }
 
 /** Stockage minimal injectable (miroir localStorage, testable sans navigateur). */
@@ -94,6 +130,10 @@ export interface OptionsServiceAudioApp {
   lecteur?: LecteurMinimal;
   stockage?: StockageMinimal | null;
   fonduMs?: number;
+  /** AUDIO-2B : fabrique des lecteurs de partie (injectable pour les tests). */
+  creerLecteurPartie?: (theme: ThemeId) => LecteurMinimal;
+  /** AUDIO-2B D4 : durée du fondu enchaîné entre ères. */
+  fonduEnchaineMs?: number;
 }
 
 /**
@@ -108,6 +148,8 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
         ? localStorage
         : null;
   const fonduMs = options.fonduMs ?? DUREE_FONDU_MS_DEFAUT;
+  const fonduEnchaineMs = options.fonduEnchaineMs ?? DUREE_FONDU_ENCHAINE_MS_DEFAUT;
+  const fabriquePartie = options.creerLecteurPartie ?? ((theme: ThemeId) => creerLecteurMusique(theme));
 
   const initiaux = lireReglages(stockage);
   let lecteur: LecteurMinimal | null = options.lecteur ?? null;
@@ -118,11 +160,17 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
   let volume = initiaux.volume;
   let ecran: EcranAudio = 'accueil';
   let timerFondu: ReturnType<typeof setTimeout> | null = null;
+  // AUDIO-2B : lecteur de partie courant (une instance par thème, croisées au
+  // changement d'ère — D4), ère courante et timers des rampes de fondu.
+  let ere: EreJoueur | null = null;
+  let lecteurPartie: LecteurMinimal | null = null;
+  let themePartie: ThemeId | null = null;
+  const timersPartie = new Set<ReturnType<typeof setTimeout>>();
 
   const auditeurs = new Set<(etat: EtatAppAudio) => void>();
 
   function etat(): EtatAppAudio {
-    return { demarre, enLecture, enFondu, mute, volume, ecran };
+    return { demarre, enLecture, enFondu, mute, volume, ecran, ere, themePartie };
   }
 
   function notifier(): void {
@@ -172,8 +220,9 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
   function demarrerApresGeste(): void {
     if (demarre) return; // Continuité : un seul démarrage par session.
     demarre = true;
-    if (!mute && ecran === 'accueil') jouer();
-    else notifier();
+    if (mute) notifier();
+    else if (ecran === 'partie') demarrerPartie(); // AUDIO-2B : entré en partie avant tout geste
+    else jouer();
   }
 
   /** D4 — réglage volume (persisté, appliqué à chaud si en lecture). */
@@ -182,6 +231,8 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
     volume = borne;
     ecrireReglages(stockage, { volume, mute });
     if (enLecture && !enFondu) lecteur?.setVolume(borne);
+    // AUDIO-2B D2 : le réglage curseur reste maître en partie (cible ×0,70).
+    if (lecteurPartie) lecteurPartie.setVolume(cibleVolumePartie());
     notifier();
   }
 
@@ -190,6 +241,7 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
     mute = true;
     ecrireReglages(stockage, { volume, mute });
     arreterLecture();
+    arreterPartie(); // AUDIO-2B : le mute est total, partie comprise
     notifier();
   }
 
@@ -197,8 +249,9 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
     if (!mute) return;
     mute = false;
     ecrireReglages(stockage, { volume, mute });
-    if (demarre && ecran === 'accueil') jouer();
-    else notifier();
+    if (!demarre) notifier();
+    else if (ecran === 'partie') demarrerPartie();
+    else jouer();
   }
 
   /** D5 — fondu de sortie UNE SEULE FOIS en entrant en partie. */
@@ -219,21 +272,118 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
     }, fonduMs);
   }
 
-  /** D5 — navigation : continuité entre écrans d'accueil, fondu en partie. */
-  function entrerEcran(nouvel: EcranAudio): void {
-    if (nouvel === ecran) return;
-    ecran = nouvel;
-    if (nouvel === 'partie') {
-      fonduSortie();
-    } else if (demarre && !mute && !enLecture && !enFondu) {
-      // Retour accueil (ex. déconnexion) : reprise, PAS un redémarrage du thème.
-      jouer();
+  // --- AUDIO-2B : partie (thème d'ère, volume ×0,70, fondu enchaîné D4) ------
+
+  /** D2 : cible de volume en partie = réglage × 0,70 (mute géré à part). */
+  function cibleVolumePartie(): number {
+    return volume * FACTEUR_VOLUME_PARTIE;
+  }
+
+  function arreterTimersPartie(): void {
+    for (const t of timersPartie) clearTimeout(t);
+    timersPartie.clear();
+  }
+
+  /** Rampe de volume sans modif lecteur : pas successifs de setVolume (lissés par setTargetAtTime). */
+  function ramper(lect: LecteurMinimal, de: number, a: number, dureeMs: number): void {
+    const pas = Math.max(1, Math.round(dureeMs / PAS_FONDU_ENCHAINE_MS));
+    for (let i = 1; i <= pas; i++) {
+      const t = setTimeout(() => {
+        timersPartie.delete(t);
+        // Dernière borne exacte (l'interpolation de/pass par diviser altère le double).
+        lect.setVolume(i === pas ? a : de + ((a - de) * i) / pas);
+      }, i * PAS_FONDU_ENCHAINE_MS);
+      timersPartie.add(t);
     }
+  }
+
+  /** Arrête immédiatement le thème de partie (mute, fin de session). */
+  function arreterPartie(): void {
+    arreterTimersPartie();
+    if (!lecteurPartie) return;
+    lecteurPartie.stop();
+    lecteurPartie.destroy();
+    lecteurPartie = null;
+    themePartie = null;
+  }
+
+  /**
+   * D4/D5 — démarre (ou enchaîne vers) le thème de l'ère courante.
+   * Reprise directe au bon thème (pas de défilé des ères passées) ;
+   * changement d'ère = fondu enchaîné : l'ancien lecteur descend pendant que
+   * le nouveau monte, sur deux instances (aucune coupure sèche).
+   */
+  function demarrerPartie(): void {
+    if (!demarre || mute || ere === null) return;
+    const theme = TABLE_ERE_VERS_THEME[ere];
+    if (lecteurPartie && themePartie === theme) return; // déjà le bon thème
+    const ancien = lecteurPartie;
+    if (ancien) {
+      // Fondu de sortie de l'ancien thème puis destruction de son instance.
+      const de = cibleVolumePartie();
+      ramper(ancien, de, 0, fonduEnchaineMs);
+      const t = setTimeout(() => {
+        timersPartie.delete(t);
+        ancien.stop();
+        ancien.destroy();
+      }, fonduEnchaineMs + PAS_FONDU_ENCHAINE_MS);
+      timersPartie.add(t);
+    }
+    const nouveau = fabriquePartie(theme);
+    lecteurPartie = nouveau;
+    themePartie = theme;
+    nouveau.setVolume(0);
+    void nouveau.play();
+    ramper(nouveau, 0, cibleVolumePartie(), fonduEnchaineMs);
     notifier();
+  }
+
+  /** D5 — navigation accueil↔partie. `opts.ere` porte l'ère du joueur (état filtré). */
+  function entrerEcran(nouvel: EcranAudio, opts?: { ere?: EreJoueur }): void {
+    if (nouvel === 'accueil') {
+      const venaitDePartie = ecran === 'partie';
+      ecran = 'accueil';
+      if (venaitDePartie) {
+        // D7 : le thème courant s'achève en fondu ; le Menu revient pleine réglage.
+        ere = null;
+        if (lecteurPartie) {
+          const sortant = lecteurPartie;
+          ramper(sortant, cibleVolumePartie(), 0, fonduMs);
+          const t = setTimeout(() => {
+            timersPartie.delete(t);
+            sortant.stop();
+            sortant.destroy();
+          }, fonduMs + PAS_FONDU_ENCHAINE_MS);
+          timersPartie.add(t);
+          lecteurPartie = null;
+          themePartie = null;
+        }
+      }
+      if (demarre && !mute && !enLecture && !enFondu) jouer();
+      notifier();
+      return;
+    }
+    // nouvel === 'partie'
+    if (opts?.ere !== undefined) {
+      const changement = opts.ere !== ere;
+      ere = opts.ere;
+      if (changement) demarrerPartie(); // D5 : reprise directe au bon thème
+    }
+    ecran = 'partie';
+    fonduSortie(); // gardé interne : fondue le Menu une seule fois, no-op sinon
+    notifier();
+  }
+
+  /** D4 — changement d'ère du joueur (état filtré). Même ère = aucune action. */
+  function changerEre(nouvelle: EreJoueur): void {
+    if (ecran !== 'partie' || nouvelle === ere) return;
+    ere = nouvelle;
+    demarrerPartie();
   }
 
   function detruire(): void {
     arreterLecture();
+    arreterPartie();
     auditeurs.clear();
   }
 
@@ -246,6 +396,7 @@ export function creerServiceAudioApp(options: OptionsServiceAudioApp = {}) {
     demasquer,
     fonduSortie,
     entrerEcran,
+    changerEre,
     detruire,
   };
 }

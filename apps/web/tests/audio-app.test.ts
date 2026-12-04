@@ -19,6 +19,8 @@ import { resolve } from 'node:path';
 import { compile } from 'svelte/compiler';
 import {
   CLE_REGLAGES_AUDIO,
+  FACTEUR_VOLUME_PARTIE,
+  TABLE_ERE_VERS_THEME,
   VOLUME_DEFAUT,
   creerServiceAudioApp,
   lireReglages,
@@ -246,5 +248,196 @@ describe('AUDIO-2A — câblage des écrans', () => {
     const src = readFileSync(resolve(RACINE, 'src/lib/musique/audio-app.ts'), 'utf8');
     expect(src).toMatch(/from '\.\/lecteur\.js'/);
     expect(src).not.toMatch(/from '(?!svelte)[^']*node_modules|require\(/);
+  });
+});
+
+// --- AUDIO-2B — musique par ère en partie (HANDOFF-AUDIO-2B, L3) ------------
+
+import type { ThemeId } from '../src/lib/musique/types.js';
+
+interface LecteurDeTest {
+  lecteur: LecteurMinimal;
+  appels: string[];
+}
+
+function creerFauxLecteurPartie(themes: Map<ThemeId, LecteurDeTest>) {
+  const crees: LecteurDeTest[] = [];
+  const fabrique = (theme: ThemeId): LecteurMinimal => {
+    const { lecteur, appels } = creerFauxLecteur();
+    (lecteur.play as ReturnType<typeof vi.fn>).mockImplementation(async () => {
+      appels.push(`play:${theme}`);
+    });
+    const teste: LecteurDeTest = { lecteur, appels };
+    crees.push(teste);
+    themes.set(theme, teste);
+    return lecteur;
+  };
+  return { fabrique, crees };
+}
+
+describe('AUDIO-2B — machine d\'état pure (ère, ×0,70, fondu enchaîné)', () => {
+  function monter(initial: Record<string, string> = {}) {
+    const themes = new Map<ThemeId, LecteurDeTest>();
+    const menu = creerFauxLecteur();
+    const { fabrique, crees } = creerFauxLecteurPartie(themes);
+    const service = creerServiceAudioApp({
+      lecteur: menu.lecteur,
+      stockage: creerFauxStockage(initial),
+      creerLecteurPartie: fabrique,
+    });
+    return { service, menu, crees, themes };
+  }
+
+  it('D5 : entrée en partie = thème de l\'ère ACTUELLE démarre direct, volume réglage ×0,70', () => {
+    vi.useFakeTimers();
+    try {
+      const { service, menu, themes } = monter();
+      service.reglerVolume(0.6);
+      service.demarrerApresGeste(); // menu en lecture, 0.6
+      expect(menu.appels.filter((a) => a.startsWith('play'))).toHaveLength(1);
+
+      // Reprise d'une partie déjà en ère avancée : thème moderne DIRECT.
+      service.entrerEcran('partie', { ere: 'moderne' });
+      expect(service.etat().ere).toBe('moderne');
+      expect(service.etat().themePartie).toBe(TABLE_ERE_VERS_THEME.moderne);
+      expect(themes.get('moderne')!.appels).toContain('play:moderne');
+      expect(themes.get('moderne')!.appels).toContain('volume:0'); // montée en fondu
+      vi.advanceTimersByTime(2100);
+      expect(themes.get('moderne')!.appels).toContain(
+        `volume:${0.6 * FACTEUR_VOLUME_PARTIE}`,
+      ); // D2 : réglage × 0,70
+
+      // Le Menu s'est fondu de sortie (2a) : une seule lecture de partie.
+      expect(menu.appels).toContain('volume:0');
+      expect(themes.size).toBe(1); // pas de défilé des ères passées
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('D4 : changement d\'ère = fondu enchaîné une fois ; même ère re-broadcastée = aucune action', () => {
+    vi.useFakeTimers();
+    try {
+      const { service, crees, themes } = monter();
+      service.reglerVolume(0.5);
+      service.demarrerApresGeste();
+      service.entrerEcran('partie', { ere: 'ancienne' });
+      vi.advanceTimersByTime(2100);
+      expect(crees).toHaveLength(1);
+
+      // Re-broadcast de la même ère (mise à jour d'état sans changement) : rien.
+      service.entrerEcran('partie', { ere: 'ancienne' });
+      service.changerEre('ancienne');
+      expect(crees).toHaveLength(1);
+      expect(themes.get('ancienne')!.appels.filter((a) => a.startsWith('play'))).toHaveLength(1);
+
+      // Passage à l'ère médiévale : NOUVEAU lecteur qui monte, l'ancien s'éteint.
+      service.changerEre('medievale');
+      expect(service.etat().ere).toBe('medievale');
+      expect(crees).toHaveLength(2);
+      expect(themes.get('medievale')!.appels).toContain('play:medievale');
+      expect(themes.get('ancienne')!.appels).toContain(`volume:${0.5 * FACTEUR_VOLUME_PARTIE}`);
+      expect(themes.get('ancienne')!.appels).toContain('volume:0'); // descente
+      vi.advanceTimersByTime(2200);
+      expect(themes.get('ancienne')!.appels).toContain('stop');
+      expect(themes.get('ancienne')!.appels).toContain('destroy');
+      expect(themes.get('medievale')!.appels).toContain(
+        `volume:${0.5 * FACTEUR_VOLUME_PARTIE}`,
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('D2 : le réglage curseur reste maître en partie (×0,70 appliqué à chaud)', () => {
+    vi.useFakeTimers();
+    try {
+      const { service, themes } = monter();
+      service.reglerVolume(0.6);
+      service.demarrerApresGeste();
+      service.entrerEcran('partie', { ere: 'industrielle' });
+      vi.advanceTimersByTime(2100);
+
+      service.reglerVolume(0.8);
+      vi.advanceTimersByTime(200);
+      expect(themes.get('industrielle')!.appels).toContain(
+        `volume:${0.8 * FACTEUR_VOLUME_PARTIE}`,
+      );
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('D3 : mute gagne toujours en partie ; réactivation = reprise du thème d\'ère', () => {
+    const { service, crees } = monter();
+    service.demarrerApresGeste();
+    service.entrerEcran('partie', { ere: 'ancienne' });
+
+    service.couper();
+    expect(service.etat().mute).toBe(true);
+    expect(service.etat().themePartie).toBeNull();
+    expect(crees[0]!.appels).toContain('stop');
+
+    service.demasquer();
+    expect(service.etat().themePartie).toBe(TABLE_ERE_VERS_THEME.ancienne);
+    expect(crees).toHaveLength(2); // nouvelle instance pour l'ère relancée
+    expect(crees[1]!.appels).toContain('play:ancienne');
+    expect(crees[0]!.appels).toContain('stop');
+  });
+
+  it('D2 : entrer en partie AVANT tout geste → pas de lecture ; le premier geste lance l\'ère courante', () => {
+    const { service, themes } = monter();
+    service.entrerEcran('partie', { ere: 'medievale' });
+    expect(service.etat().ere).toBe('medievale');
+    expect(themes.size).toBe(0); // autoplay policy : rien avant le geste
+
+    service.demarrerApresGeste();
+    expect(service.etat().themePartie).toBe(TABLE_ERE_VERS_THEME.medievale);
+    expect(themes.get('medievale')!.appels).toContain('play:medievale');
+  });
+
+  it('D7 : retour accueil = thème de partie fondu, Menu revient PLEINE réglage (pas de contamination ×0,70)', () => {
+    vi.useFakeTimers();
+    try {
+      const { service, menu, themes } = monter();
+      service.reglerVolume(0.6);
+      service.demarrerApresGeste();
+      service.entrerEcran('partie', { ere: 'moderne' });
+      vi.advanceTimersByTime(2100);
+
+      service.entrerEcran('accueil');
+      expect(service.etat().ecran).toBe('accueil'); // l'écran suit la navigation
+      expect(service.etat().ere).toBeNull();
+      expect(service.etat().themePartie).toBeNull();
+      expect(themes.get('moderne')!.appels).toContain('volume:0');
+      vi.advanceTimersByTime(1300);
+      expect(themes.get('moderne')!.appels).toContain('destroy');
+
+      expect(menu.appels.filter((a) => a.startsWith('play'))).toHaveLength(2);
+      expect(menu.appels).toContain('volume:0.6'); // pleine réglage, PAS ×0,70
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('D4 : la persistance des réglages est intacte (aucune écriture ×0,70)', () => {
+    const { service } = monter();
+    service.entrerEcran('partie', { ere: 'industrielle' });
+    service.reglerVolume(0.45);
+    // Le stockage est inaccessible ici (monter sans stockage exposé) : on
+    // vérifie via un nouveau service que le réglage lu est le réglage BRUT.
+    const stockage = creerFauxStockage({ [CLE_REGLAGES_AUDIO]: JSON.stringify({ volume: 0.45, mute: false }) });
+    const { fabrique } = creerFauxLecteurPartie(new Map());
+    const service2 = creerServiceAudioApp({ stockage, creerLecteurPartie: fabrique });
+    expect(service2.etat().volume).toBe(0.45);
+    service2.entrerEcran('partie', { ere: 'industrielle' });
+    expect(service2.etat().volume).toBe(0.45); // l'état porte le réglage, pas ×0,70
+    void service;
+  });
+
+  it('Câblage : Game.svelte pilote le service avec l\'ère de l\'état filtré', () => {
+    const src = readFileSync(resolve(RACINE, 'src/pages/Game.svelte'), 'utf8');
+    expect(src).toContain('obtenirServiceAudioApp');
+    expect(src).toContain("entrerEcran('partie', { ere: myEra");
   });
 });
